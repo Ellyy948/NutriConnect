@@ -1,6 +1,7 @@
 <script setup>
 import BHeader from './components/BHeader.vue';
-import Home from './components/Home.vue';
+import router from './router';
+import Home from './views/HomeView.vue';
 </script>
 
 <template>
@@ -9,7 +10,7 @@ import Home from './components/Home.vue';
   </header>
 
   <main>
-    <Home />
+    <router-view></router-view>
   </main>
 </template>
 
