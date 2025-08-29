@@ -12,6 +12,9 @@
                 <li class="nav-item">
                     <router-link to="/login" class="nav-link" active-class="active">Login</router-link>
                 </li>
+                <li class="nav-item">
+                    <router-link to="/register" class="nav-link" active-class="active">Registration</router-link>
+                </li>
             </ul>
         </header>
     </div>

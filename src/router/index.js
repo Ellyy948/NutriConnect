@@ -4,6 +4,7 @@ import Home from '../views/HomeView.vue'
 import About from '../views/AboutView.vue'
 import Login from '@/views/LoginView.vue'
 import Dashboard from '../views/DashboardView.vue'
+import Register from '@/views/RegisterView.vue'
 
 const routes = [
   {
@@ -26,6 +27,11 @@ const routes = [
     name: 'Dashboard',
     component: Dashboard,
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: Register
   }
 ]
 
