@@ -31,6 +31,13 @@ const submitForm = () => {
   validateState(true)
   validatePostcode(true)
   if (!errors.value.firstName && !errors.value.email && !errors.value.password && !errors.value.confirmPassword && !errors.value.state && !errors.value.postcode) {
+    // 1. Load old users from localStorage
+    const users = JSON.parse(localStorage.getItem('userInformation')) || []
+    // 2. Add new user to the array
+    users.push({ ...formData.value })
+    // 3. Save back to  localStorage
+    localStorage.setItem('userInformation', JSON.stringify(users))
+    
     submmittedCards.value.push({ ...formData.value })
     clearForm()
   }
@@ -71,7 +78,7 @@ const validatePassword = (blur) => {
   const hasNumber = /\d/.test(password)
   const hasSpecialChar = /[@$!%*?&]/.test(password)
 
-  if (!password.length < minLength) {
+  if (password.length < minLength) {
     if (blur) errors.value.password = `Password must be at least ${minLength} characters long.`
   } else if (!hasUpperCase) {
     if (blur) errors.value.password = 'Password must contain at least one uppercase letter.'
@@ -105,14 +112,6 @@ const validateEmail = (blur) => {
     errors.value.email = null
   }
 }
-
-// const validateAddress = (blur) => {
-//   if (!formData.value.address) {
-//     if (blur) errors.value.address = 'Address is required.'
-//   } else {
-//     errors.value.address = null
-//   }
-// }
 
 const validateState = (blur) => {
   if (!formData.value.state) {
@@ -224,16 +223,6 @@ const validatePostcode = (blur) => {
                         </div>
                     </div>
 
-                    <!-- Address -->
-                    <!-- <div class="form-group mb-4">
-                      <label for="address">Address</label>
-                      <input 
-                        type="text" 
-                        id="address" 
-                        class="form-control"
-                        v-model="formData.state" />
-                    </div> -->
-
                     <!-- State & Postcode -->
                     <div class="row mb-3">
                       <div class="col-md-6 mb-4">
@@ -266,14 +255,16 @@ const validatePostcode = (blur) => {
                       </div>
                     </div>
               
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-end pt-3">
+                      <button type="reset" class="btn btn-light btn-lg" @click="clearForm">Reset all</button>
+                      <button type="submit" class="btn btn-warning btn-lg ms-2">Submit form</button>
+                    </div>
                   </form>
 
-                  <!-- Buttons -->
-                  <div class="d-flex justify-content-end pt-3">
-                    <button type="reset" class="btn btn-light btn-lg">Reset all</button>
-                    <button type="submit" class="btn btn-warning btn-lg ms-2">Submit form</button>
-                  </div>
-                  </div>
+                  
+
+                </div>
                 </div>
               </div>
             </div>
