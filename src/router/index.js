@@ -5,6 +5,8 @@ import About from '../views/AboutView.vue'
 import Login from '@/views/LoginView.vue'
 import Dashboard from '../views/DashboardView.vue'
 import Register from '@/views/RegisterView.vue'
+import FirebaseRegisterView from "@/views/FirebaseRegisterView.vue"
+import FirebaseLoginView from "@/views/FirebaseLoginView.vue"
 
 const routes = [
   {
@@ -32,6 +34,16 @@ const routes = [
     path: '/register',
     name: 'Register',
     component: Register
+  },
+  {
+    path: '/fireregister',
+    name: 'FireRegister',
+    component: FirebaseRegisterView
+  },
+  {
+    path: '/firelogin',
+    name: 'FireLogin',
+    component: FirebaseLoginView
   }
 ]
 
