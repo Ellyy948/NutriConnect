@@ -1,0 +1,20 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBktt87zc77QCPspF2h6uo9XHFQoCHa6W0",
+  authDomain: "yushu-nutriconnect.firebaseapp.com",
+  projectId: "yushu-nutriconnect",
+  storageBucket: "yushu-nutriconnect.firebasestorage.app",
+  messagingSenderId: "337377607089",
+  appId: "1:337377607089:web:ad80417ae794b82258d190"
+};
+
+// Initialize Firebase
+initializeApp(firebaseConfig);
+const db = getFirestore();
+export default db;

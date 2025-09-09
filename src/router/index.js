@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router"
+import { createRouter, createWebHashHistory } from "vue-router"
 import { isAuthenticated } from '@/auth/auth.js'
 import Home from '../views/HomeView.vue'
 import About from '../views/AboutView.vue'
@@ -6,7 +6,9 @@ import Login from '@/views/LoginView.vue'
 import Dashboard from '../views/DashboardView.vue'
 import Register from '@/views/RegisterView.vue'
 import FirebaseRegisterView from "@/views/FirebaseRegisterView.vue"
-import FirebaseLoginView from "@/views/FirebaseLoginView.vue"
+import FirebaseSigninView from "@/views/FirebaseSigninView.vue"
+import { getAuth, onAuthStateChanged } from "firebase/auth"
+import AddBookView from "@/views/AddBookView.vue"
 
 const routes = [
   {
@@ -43,20 +45,44 @@ const routes = [
   {
     path: '/firelogin',
     name: 'FireLogin',
-    component: FirebaseLoginView
+    component: FirebaseSigninView
+  },
+  {
+    path: "/addbook",
+    name: "AddBook",
+    component: AddBookView
   }
 ]
 
 const router = createRouter({
-    history: createWebHistory(),
+    history: createWebHashHistory(),
     routes
 })
 
-router.beforeEach((to, from, next) => {
-    if (to.meta.requiresAuth && !isAuthenticated.value) {
-        next('/login')
+const getCurrentUser = () => {
+    return new Promise((resolve, reject) => {
+        const removeListener = onAuthStateChanged(
+            getAuth(),
+            (user) => {
+                removeListener()
+                resolve(user)
+            },
+            reject
+        )
+    })
+}
+
+
+router.beforeEach(async(to, from, next) => {
+    if (to.matched.some((record) => record.meta.requiresAuth)) {
+        if (await getCurrentUser()) {
+            next()
+        } else {
+            alert("You must be logged in to access this page.")
+            next("/firelogin")
+        } 
     } else {
-        next()
+        next() 
     }
 })
 
