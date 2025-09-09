@@ -11,7 +11,7 @@ const login = () => {
         .then((data) => {
             // Login successful
             console.log('Firebase Login Successful!');
-            router.push('/firelogin')
+            router.push('/dashboard')
             console.log(auth.currentUser) 
         })
         .catch((error) => {
@@ -28,6 +28,9 @@ const login = () => {
             <p class="text-center"><input type="text" placeholder="Email" v-model="email" /></p>
             <p class="text-center"><input type="password" placeholder="Password" v-model="password" /></p>
             <p class="text-center"><button type="button" class="btn btn-secondary" @click="login">Login</button></p>
+            <p class="text-center">
+              <router-link to="/fireregister">Don't have an account? Register</router-link>
+            </p>
         </div>
     </div>
 </template>

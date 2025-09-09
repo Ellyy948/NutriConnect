@@ -27,6 +27,9 @@ const register = () => {
             <p class="text-center"><input type="text" placeholder="Email" v-model="email" /></p>
             <p class="text-center"><input type="password" placeholder="Password" v-model="password" /></p>
             <p class="text-center"><button type="button" class="btn btn-secondary" @click="register">Save to Firebase</button></p>
+            <p class="text-center">
+              <router-link to="/firelogin">Already have an account? Login</router-link>
+            </p>
         </div>
     </div>
 </template>
