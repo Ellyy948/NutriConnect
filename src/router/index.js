@@ -1,14 +1,13 @@
 import { createRouter, createWebHashHistory } from "vue-router"
-import { isAuthenticated } from '@/auth/auth.js'
 import Home from '../views/HomeView.vue'
 import About from '../views/AboutView.vue'
-import Login from '@/views/LoginView.vue'
 import Dashboard from '../views/DashboardView.vue'
-import Register from '@/views/RegisterView.vue'
 import FirebaseRegisterView from "@/views/FirebaseRegisterView.vue"
 import FirebaseSigninView from "@/views/FirebaseSigninView.vue"
 import { getAuth, onAuthStateChanged } from "firebase/auth"
-import AddBookView from "@/views/AddBookView.vue"
+import AddRecipeView from "@/views/AddRecipeView.vue"
+import { auth, db } from "@/firebase/init"
+import { getDoc, doc } from "firebase/firestore"
 
 const routes = [
   {
@@ -22,20 +21,10 @@ const routes = [
     component: About
   },
   {
-    path: '/login',
-    name: 'Login',
-    component: Login
-  },
-  {
     path: '/dashboard',
     name: 'Dashboard',
     component: Dashboard,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: '/register',
-    name: 'Register',
-    component: Register
+    meta: { requiresAuth: true, roles:['admin'] }
   },
   {
     path: '/fireregister',
@@ -48,9 +37,10 @@ const routes = [
     component: FirebaseSigninView
   },
   {
-    path: "/addbook",
-    name: "AddBook",
-    component: AddBookView
+    path: "/addrecipe",
+    name: "AddRecipe",
+    component: AddRecipeView,
+    meta: { requiresAuth: true, roles:['admin','user'] }
   }
 ]
 
@@ -72,18 +62,43 @@ const getCurrentUser = () => {
     })
 }
 
-
 router.beforeEach(async(to, from, next) => {
-    if (to.matched.some((record) => record.meta.requiresAuth)) {
-        if (await getCurrentUser()) {
-            next()
-        } else {
-            alert("You must be logged in to access this page.")
-            next("/firelogin")
-        } 
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
+  const allowedRoles = to.meta.roles
+
+  if (requiresAuth) {
+    const user = auth.currentUser
+    if (!user) {
+      alert("You must be logged in to access this page.")
+      next('/firelogin')
     } else {
-        next() 
+      const userDoc = await getDoc(doc(db, "users", user.uid))
+      const userRole = userDoc.data().role
+      
+      if (allowedRoles && !allowedRoles.includes(userRole)) {
+        alert("You do not have permission to access this page.")
+        next('/')
+      } else {
+        next()
+      }
     }
+  } else {
+    next()
+  }
 })
+
+
+// router.beforeEach(async(to, from, next) => {
+//     if (to.matched.some((record) => record.meta.requiresAuth)) {
+//         if (await getCurrentUser()) {
+//             next()
+//         } else {
+//             alert("You must be logged in to access this page.")
+//             next("/firelogin")
+//         } 
+//     } else {
+//         next() 
+//     }
+// })
 
 export default router

@@ -10,11 +10,17 @@
                     <router-link to="/about" class="nav-link" active-class="active">About Us</router-link>
                 </li>
                 <li class="nav-item">
+                    <router-link to="/addrecipe" class="nav-link" active-class="active">Add Recipe</router-link>
+                </li>
+                <li class="nav-item" v-if="!isLoggedIn">
                     <router-link to="/firelogin" class="nav-link" active-class="active">Login</router-link>
                 </li>
-
                 <li class="nav-item">
-                    <button @click="handleSignOut" v-if="isLoggedIn">Sign Out</button>
+                    <router-link to="/dashboard" class="nav-link" active-class="active">Admin Dashboard</router-link>
+                </li>
+
+                <li class="nav-item" v-if="isLoggedIn">
+                    <button @click="handleSignOut" class="btn btn-secondary">Sign Out</button>
                 </li>
             </ul>
         </header>
