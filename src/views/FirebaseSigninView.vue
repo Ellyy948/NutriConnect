@@ -14,11 +14,12 @@ const login = () => {
     .then((data) => {
       // login
       console.log('Firebase Login Successful!')
+      alert('Login successful!')
       router.push('/addrecipe')
-      console.log(auth.currentUser)
     })
     .catch((error) => {
       console.error(error.code)
+      alert('Login failed: ' + error.message)
     })
 }
 

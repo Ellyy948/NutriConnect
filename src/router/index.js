@@ -72,9 +72,16 @@ router.beforeEach(async(to, from, next) => {
       alert("You must be logged in to access this page.")
       next('/firelogin')
     } else {
-      const userDoc = await getDoc(doc(db, "users", user.uid))
-      const userRole = userDoc.data().role
+      const userRef = doc(db, "users", user.uid)
+      const userDoc = await getDoc(userRef)
+
+      if (!userDoc.exists()) {
+        alert("No user profile found. Please contact admin.")
+        next("/firelogin")
+        return
+      }
       
+      const userRole = userDoc.data().role
       if (allowedRoles && !allowedRoles.includes(userRole)) {
         alert("You do not have permission to access this page.")
         next('/')

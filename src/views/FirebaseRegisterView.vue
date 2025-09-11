@@ -115,7 +115,7 @@ const clearForm = () => {
   }
 }
 
-const validateAll = () => {
+const submitForm = () => {
   validateName(true)
   validateEmail(true)
   validatePassword(true)
@@ -146,7 +146,7 @@ const register = async (userUid) => {
 
 const handleRegister = async () => {
   errorMsg.value = ''
-  if (!validateAll()) return
+  if (!submitForm()) return
   isSigningUp.value = true
   try {
     const userCredential = await createUserWithEmailAndPassword(
