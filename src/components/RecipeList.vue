@@ -1,43 +1,36 @@
 <template>
     <div>
-        <h1>Recipe with ISBN > 1000</h1>
-        <ul>
-            <li v-for="Recipe in Recipes" :key="Recipe.id">
-                {{ Recipe.name }} - ISBN: {{ Recipe.isbn }}
-            </li>
-        </ul>
+        <h2 class="mb-4">Recipe List</h2>
+        <div v-if="recipes.length === 0">No recipes found.</div>
+        <div v-else class="list-group">
+            <RecipeRate v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" />
+        </div>
     </div>
 </template>
 
-<script>
+<script setup>
 import { ref, onMounted } from 'vue'
 import { db } from '../firebase/init.js'
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore"
+import RecipeRate from './RecipeRate.vue'
 
-export default {
-  setup() {
-    const Recipes = ref([])
-
-    const fetchRecipes = async () => {
-      try {
-        const q = query(collection(db, 'Recipes'), where('isbn', '>', 1000));
-        const querySnapshot = await getDocs(q);
-        const RecipeArray = [];
+const recipes = ref([])
+const fetchRecipes = async () => {
+    try {
+        const q = query(collection(db, 'Recipes'))
+        const querySnapshot = await getDocs(q)
+        const recipeList = []
         querySnapshot.forEach((doc) => {
-            RecipeArray.push({ id: doc.id, ...doc.data() });
-        });
-        console.log('Fetched Recipes: ', RecipeArray);
-        Recipes.value = RecipeArray;
-        } catch (error) {
-        console.error('Error fetching Recipes: ', error);
+            recipeList.push({ id: doc.id, ...doc.data() })
+        })
+        console.log('Fetched recipes:', recipeList)
+        recipes.value = recipeList
+    } catch (error) {
+        console.error('Error fetching recipes:', error)
     }
-    };
-
-    onMounted(() => {
-      fetchRecipes()
-    })
-    return { Recipes }
-    } 
 }
-
+onMounted(() => {
+    fetchRecipes()
+})
 </script>
+

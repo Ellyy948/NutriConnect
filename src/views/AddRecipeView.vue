@@ -1,51 +1,74 @@
 <template>
     <div class="container mt-5">
-        <h1 class="text-center">Add Recipe</h1>
-        <form @submit.prevent="addRecipe" class="d-flex flex-column align-items-center">
-            <div>
-                <label for="isbn">ISBN:</label>
-                <input type="text" id="isbn" v-model="isbn" required />
+        <form @submit.prevent="addRecipe">
+            <div class="mb-3">
+                <label for="recipeTopic" class="form-label">Recipe Topic</label>
+                <input
+                    type="text"
+                    id="recipeTopic"
+                    class="form-control"
+                    v-model="recipeTopic"
+                    placeholder="Dairy-Free berry delight smoothie"
+                    required
+                />
             </div>
-            <div>
-                <label for="name">Name:</label>
-                <input type="text" id="name" v-model="name" required />
+            <div class="mb-3">
+                <label for="shortDescription" class="form-label">Short Description</label>
+                <textarea
+                    id="shortDescription"
+                    class="form-control"
+                    rows="3"
+                    v-model="shortDescription"
+                    placeholder="A quick and easy dairy-free smoothie packed with berries and nutrients."
+                ></textarea>
             </div>
-            <button type="submit">Add Recipe</button>
+            <div class="mb-3">
+                <label for="ingredients" class="form-label">Ingredients</label>
+                <textarea
+                    id="ingredients"
+                    class="form-control"
+                    rows="3"
+                    v-model="ingredients"
+                    placeholder="1 cup mixed berries, 1 banana, 1 cup almond milk, 1 tbsp honey"
+                ></textarea>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Add Recipe
+                </button>
+            </div>
         </form>
-        <RecipeList />
     </div>
 </template>
 
 <script>
 import { ref } from 'vue'
 import { db } from '../firebase/init.js'
-import { collection, addDoc } from "firebase/firestore";
+import { collection, addDoc } from "firebase/firestore"
 import RecipeList from '../components/RecipeList.vue'
 
 export default {
   setup() {
-    const isbn = ref('')
-    const name = ref('')
+    const recipeTopic = ref('')
+    const shortDescription = ref('')
+    const ingredients = ref('')
 
     const addRecipe = async () => {
       try {
-        const isbnNumber = Number(isbn.value);
-        if (isNaN(isbnNumber)) {
-            alert('ISBN must be a valid number');
-            return;
-        }
-        await addDoc(collection(db, "Recipes"), {
-          isbn: isbnNumber,
-          name: name.value
+        const docRef = await addDoc(collection(db, 'Recipes'), {
+          topic: recipeTopic.value,
+          shortDescription: shortDescription.value,
+          ingredients: ingredients.value
         });
-        isbn.value = '';
-        name.value = '';
-        alert('Recipe added successfully!');
-        } catch (error) {
-            console.error('Error adding Recipe: ', error);
-        }
+        console.log('Document written with ID: ', docRef.id);
+        recipeTopic.value = '';
+        shortDescription.value = '';
+        ingredients.value = '';
+      } catch (e) {
+        console.error('Error adding document: ', e);
+      }
     };
-    return { isbn, name, addRecipe };
+    return { recipeTopic, shortDescription, ingredients, addRecipe }
 },
     components: { RecipeList }
 }

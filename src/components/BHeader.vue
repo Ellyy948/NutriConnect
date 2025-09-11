@@ -12,6 +12,9 @@
                 <li class="nav-item">
                     <router-link to="/addrecipe" class="nav-link" active-class="active">Add Recipe</router-link>
                 </li>
+                <li class="nav-item">
+                    <router-link to="/recipelist" class="nav-link" active-class="active">Recipe List</router-link>
+                </li>
                 <li class="nav-item" v-if="!isLoggedIn">
                     <router-link to="/firelogin" class="nav-link" active-class="active">Login</router-link>
                 </li>

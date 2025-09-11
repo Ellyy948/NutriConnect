@@ -8,6 +8,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth"
 import AddRecipeView from "@/views/AddRecipeView.vue"
 import { auth, db } from "@/firebase/init"
 import { getDoc, doc } from "firebase/firestore"
+import RecipeList from "@/components/RecipeList.vue"
 
 const routes = [
   {
@@ -41,6 +42,11 @@ const routes = [
     name: "AddRecipe",
     component: AddRecipeView,
     meta: { requiresAuth: true, roles:['admin','user'] }
+  },
+  {
+    path: "/recipelist",
+    name: "RecipeList",
+    component: RecipeList
   }
 ]
 
@@ -95,17 +101,5 @@ router.beforeEach(async(to, from, next) => {
 })
 
 
-// router.beforeEach(async(to, from, next) => {
-//     if (to.matched.some((record) => record.meta.requiresAuth)) {
-//         if (await getCurrentUser()) {
-//             next()
-//         } else {
-//             alert("You must be logged in to access this page.")
-//             next("/firelogin")
-//         } 
-//     } else {
-//         next() 
-//     }
-// })
 
 export default router
