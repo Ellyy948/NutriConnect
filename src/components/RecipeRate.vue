@@ -110,6 +110,23 @@ const fetchAverageRating = async () => {
 const submitRating = async () => {
   submitting.value = true
   ratingMsg.value = ''
+  ratingMsgType.value = 'error'
+
+  // validation - star rating > 0
+  if (userRating.value <= 0) {
+    ratingMsg.value = 'Please select a star rating before submitting.'
+    submitting.value = false
+    return
+  }
+
+  // validation - at least one word in review
+  if (!reviewText.value.trim().match(/\w+/)) {
+    ratingMsg.value = 'Please write at least one word in your review.'
+    submitting.value = false
+    return
+  }
+
+  // must be logged in
   const user = auth.currentUser
   if (!user) {
     ratingMsg.value = 'You must be logged in to submit a rating.'
@@ -117,19 +134,25 @@ const submitRating = async () => {
     submitting.value = false
     return
   }
-  // rate once per recipe
-  const ratingDoc = doc(db, 'Recipes', props.recipe.id, 'ratings', user.uid)
-  await setDoc(ratingDoc, {
-    userId: user.uid,
-    score: userRating.value,
-    review: reviewText.value,
-    timestamp: new Date()
-  })
-  ratingMsg.value = 'Rating submitted. Thank you!'
-  ratingMsgType.value = 'success'
-  submitting.value = false
-  submitted.value = true
-  fetchAverageRating()
+  try {
+    // rate once per recipe
+    const ratingDoc = doc(db, 'Recipes', props.recipe.id, 'ratings', user.uid)
+    await setDoc(ratingDoc, {
+      userId: user.uid,
+      score: userRating.value,
+      review: reviewText.value,
+      timestamp: new Date()
+    })
+    ratingMsg.value = 'Rating submitted. Thank you!'
+    ratingMsgType.value = 'success'
+    submitted.value = true
+    fetchAverageRating()
+  } catch (error) {
+    ratingMsg.value = 'Error submitting rating. Please try again.'
+    ratingMsgType.value = 'error'
+  } finally {
+    submitting.value = false
+  }
 }
 
 // allow user to edit their review
