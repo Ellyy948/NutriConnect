@@ -1,6 +1,6 @@
 <template>
   <div class="recipe-card card h-100 shadow-sm">
-
+    <!-- recipe details -->
     <div class="card-body mt-2">
       <div class="text-center mb-3">
         <h5 class="font-weight-bold">{{ recipe.topic }}</h5>
@@ -10,7 +10,7 @@
         <h6 class="font-weight-bold my-3">Ingredients</h6>
         <p>{{ recipe.ingredients }}</p>
 
-
+        <!-- rating section (star & review) -->
         <div class="mt-3" v-if="!submitted">
           <h6>Rate this recipe:</h6>
           <StarRating v-model="userRating" />
@@ -24,6 +24,7 @@
           </div>
         </div>
 
+        <!-- display user's rating & review if submitted -->
         <div class="mt-3" v-else>
           <p><strong>Your Rating: </strong>⭐ {{ userRating }} / 5</p>
           <p><strong>Your Review: </strong>{{ reviewText }}</p>
@@ -48,8 +49,6 @@
             </li>
           </ul>
         </div>
-
-
       </div>
     </div>
   </div>
@@ -68,9 +67,9 @@ const props = defineProps({
   }
 })
 const userRating = ref(0)
-const submitting = ref(false)
+const submitting = ref(false) // to disable button while submitting
 const submitted = ref(false) // to prevent multiple submissions
-const ratingMsg = ref('') // say thanks submitted
+const ratingMsg = ref('') // thanks/error msg after submitted review
 const ratingMsgType = ref('success')
 const averageRating = ref(null)
 const reviews = ref([])
@@ -93,6 +92,7 @@ const fetchAverageRating = async () => {
   averageRating.value = count ? (total / count).toFixed(2) : null
   reviews.value = reviewsList
 
+  // check if current user has rated
   const user = auth.currentUser
   if (user) {
     const ratingDoc = doc(db, 'Recipes', props.recipe.id, 'ratings', user.uid)
@@ -132,6 +132,7 @@ const submitRating = async () => {
   fetchAverageRating()
 }
 
+// allow user to edit their review
 const editReview = () => {
   submitted.value = false
 }
