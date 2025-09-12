@@ -127,7 +127,7 @@ const submitForm = () => {
     !errors.value.password && !errors.value.confirmPassword && !errors.value.state && !errors.value.postcode
 }
 
-// register user in Firestore 'users' collection
+// store user accounts in Firestore 'users' collection
 const register = async (userUid) => {
   try {
     await setDoc(doc(db, 'users', userUid), {
