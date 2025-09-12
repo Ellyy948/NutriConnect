@@ -19,7 +19,9 @@
           <button class="btn btn-sm btn-primary mt-2" @click="submitRating" :disabled="submitting">
             {{ submitting ? "Submitting..." : "Submit" }}
           </button>
-          <div v-if="ratingMsg" class="text-success mt-2">{{ ratingMsg }}</div>
+          <div v-if="ratingMsg" :class="['mt-2', ratingMsgType === 'success' ? 'text-success' : 'text-danger']">
+            {{ ratingMsg }}
+          </div>
         </div>
 
         <div class="mt-3" v-else>
@@ -30,7 +32,7 @@
 
         <!-- avg rating -->
         <div class="mt-3">
-          <strong>Average Rating:</strong>
+          <strong>Average Rating: </strong>
           <span v-if="averageRating !== null">{{ averageRating }} / 5</span>
           <span v-else>No ratings yet</span>
         </div>
@@ -41,7 +43,7 @@
           <div v-if="reviews.length === 0" class="text-muted">No reviews yet</div>
           <ul v-else class="list-unstyled">
             <li v-for="r in reviews" :key="r.userId" class="review-item">
-              <p v-if="r.review">{{ r.review }}</p>
+              <p v-if="r.review">"{{ r.review }}"</p>
               <p v-else>No review text provided.</p>
             </li>
           </ul>
@@ -69,6 +71,7 @@ const userRating = ref(0)
 const submitting = ref(false)
 const submitted = ref(false) // to prevent multiple submissions
 const ratingMsg = ref('') // say thanks submitted
+const ratingMsgType = ref('success')
 const averageRating = ref(null)
 const reviews = ref([])
 const reviewText = ref('')
@@ -110,6 +113,7 @@ const submitRating = async () => {
   const user = auth.currentUser
   if (!user) {
     ratingMsg.value = 'You must be logged in to submit a rating.'
+    ratingMsgType.value = 'error'
     submitting.value = false
     return
   }
@@ -122,6 +126,7 @@ const submitRating = async () => {
     timestamp: new Date()
   })
   ratingMsg.value = 'Rating submitted. Thank you!'
+  ratingMsgType.value = 'success'
   submitting.value = false
   submitted.value = true
   fetchAverageRating()
