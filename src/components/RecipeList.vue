@@ -1,11 +1,22 @@
 <template>
-    <div>
-        <h2 class="mb-4">Recipe List</h2>
-        <div v-if="recipes.length === 0">No recipes found.</div>
-        <div v-else class="list-group">
-            <RecipeRate v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" />
+    <section class="recipes-section">
+        <div class="container py-5">
+            <div class="row d-flex justify-content-center">
+                <div class="col-md-10 col-xl-8 text-center">
+                    <h3 class="fw-bold mb-4">Recipes & Reviews</h3>
+                    <p class="mb-4 pb-2 mb-md-5 pb-md-0">
+                        Explore our recipes, leave your ratings, and share your experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row text-center">
+                <div v-for="recipe in recipes" :key="recipe.id" class="col-md-4 mb-4 mb-md-0">
+                    <RecipeRate :recipe="recipe" />
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 </template>
 
 <script setup>
@@ -34,3 +45,9 @@ onMounted(() => {
 })
 </script>
 
+<style scoped>
+.recipes-section {
+    color: #000;
+    background-color: #f3f2f2;
+}
+</style>
