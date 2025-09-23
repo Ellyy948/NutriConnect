@@ -7,12 +7,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBktt87zc77QCPspF2h6uo9XHFQoCHa6W0",
-  authDomain: "yushu-nutriconnect.firebaseapp.com",
-  projectId: "yushu-nutriconnect",
-  storageBucket: "yushu-nutriconnect.firebasestorage.app",
-  messagingSenderId: "337377607089",
-  appId: "1:337377607089:web:ad80417ae794b82258d190"
+  apiKey: "AIzaSyB_j3hL-37EN9MSO26ptfc6nFRvL63e7go",
+  authDomain: "yushu-nutriconnect-c4209.firebaseapp.com",
+  projectId: "yushu-nutriconnect-c4209",
+  storageBucket: "yushu-nutriconnect-c4209.firebasestorage.app",
+  messagingSenderId: "778004657495",
+  appId: "1:778004657495:web:e41a110d33a2bf0a1cfa12"
 };
 
 // Initialize Firebase

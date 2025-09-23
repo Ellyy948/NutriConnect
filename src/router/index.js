@@ -9,6 +9,7 @@ import AddRecipeView from "@/views/AddRecipeView.vue"
 import { auth, db } from "@/firebase/init"
 import { getDoc, doc } from "firebase/firestore"
 import RecipeList from "@/components/RecipeList.vue"
+import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
 
 const routes = [
   {
@@ -25,7 +26,7 @@ const routes = [
     path: '/dashboard',
     name: 'Dashboard',
     component: Dashboard,
-    meta: { requiresAuth: true, roles:['admin'] }
+    meta: { requiresAuth: true, roles: ['admin'] }
   },
   {
     path: '/fireregister',
@@ -41,34 +42,39 @@ const routes = [
     path: "/addrecipe",
     name: "AddRecipe",
     component: AddRecipeView,
-    meta: { requiresAuth: true, roles:['admin','user'] }
+    meta: { requiresAuth: true, roles: ['admin', 'user'] }
   },
   {
     path: "/recipelist",
     name: "RecipeList",
     component: RecipeList
+  },
+  {
+    path: "/getrecipecount",
+    name: "GetRecipeCount",
+    component: GetRecipeCountView
   }
 ]
 
 const router = createRouter({
-    history: createWebHashHistory(),
-    routes
+  history: createWebHashHistory(),
+  routes
 })
 
 const getCurrentUser = () => {
-    return new Promise((resolve, reject) => {
-        const removeListener = onAuthStateChanged(
-            getAuth(),
-            (user) => {
-                removeListener()
-                resolve(user)
-            },
-            reject
-        )
-    })
+  return new Promise((resolve, reject) => {
+    const removeListener = onAuthStateChanged(
+      getAuth(),
+      (user) => {
+        removeListener()
+        resolve(user)
+      },
+      reject
+    )
+  })
 }
 
-router.beforeEach(async(to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
   const allowedRoles = to.meta.roles
 
@@ -86,7 +92,7 @@ router.beforeEach(async(to, from, next) => {
         next("/firelogin")
         return
       }
-      
+
       const userRole = userDoc.data().role
       if (allowedRoles && !allowedRoles.includes(userRole)) {
         alert("You do not have permission to access this page.")
