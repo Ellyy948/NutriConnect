@@ -164,26 +164,6 @@ const searchPlaces = async (query) => {
     }
 }
 
-const getPlaceNameFromCoords = async (lng, lat) => {
-    try {
-        const res = await axios.get(
-            `https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json`,
-            {
-                params: {
-                    access_token: mapboxgl.accessToken,
-                    limit: 1,
-                    country: 'au'
-                }
-            }
-        )
-        // Return the place_name of the most relevant feature
-        return res.data.features[0]?.place_name || `Lat: ${lat.toFixed(5)}, Lng: ${lng.toFixed(5)}`
-    } catch (err) {
-        console.error('Reverse geocode error:', err)
-        return `Lat: ${lat.toFixed(5)}, Lng: ${lng.toFixed(5)}`
-    }
-}
-
 // Place Search Functions
 const searchPOI = async () => {
     poiSuggestions.value = await searchPlaces(poiQuery.value)

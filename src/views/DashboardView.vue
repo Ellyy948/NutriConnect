@@ -7,6 +7,13 @@
             </div>
         </div>
 
+        <div class="text-center mt-3">
+            <Button label="Export CSV" icon="pi pi-file" class="p-button-sm p-button-success me-2"
+                @click="exportToCSV(users)" />
+            <Button label="Export PDF" icon="pi pi-file-pdf" class="p-button-sm p-button-danger"
+                @click="exportToPDF(users)" />
+        </div>
+
         <div>
             <!-- Global Search -->
             <div class="flex justify-end mb-3">
@@ -110,6 +117,7 @@ import Column from 'primevue/column'
 import users_mock_data from '@/assets/mock_data/users_mock_data.json'
 import InputText from 'primevue/inputtext';
 import Dialog from 'primevue/dialog';
+import { exportToCSV, exportToPDF } from '@/utils/exportData.js'
 
 const users = ref([])
 
@@ -194,25 +202,6 @@ const saveUserEdits = async () => {
         console.error('Error updating user:', err);
     }
 };
-
-// Edit user info
-// const editUser = async (user) => {
-//     if (!user.id) {
-//         alert("Cannot edit mock user");
-//         return;
-//     }
-//     // Example: open a prompt to edit first name
-//     const newFirstName = prompt("Edit First Name:", user.firstName);
-//     if (newFirstName !== null) {
-//         try {
-//             const userRef = doc(db, 'users', user.id);
-//             await updateDoc(userRef, { firstName: newFirstName });
-//             user.firstName = newFirstName; // update local table
-//         } catch (err) {
-//             console.error('Error updating user:', err);
-//         }
-//     }
-// };
 
 const clearUsers = () => {
     localStorage.removeItem("userInformation")
