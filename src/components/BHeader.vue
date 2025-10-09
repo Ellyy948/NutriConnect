@@ -22,7 +22,7 @@
           <router-link to="/dashboard" class="nav-link" active-class="active">Admin Dashboard</router-link>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item" v-if="!isLoggedIn">
           <router-link to="/firelogin" class="nav-link" active-class="active">Login</router-link>
         </li>
         <li class="nav-item" v-if="isLoggedIn">

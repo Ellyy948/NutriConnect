@@ -79,7 +79,7 @@ router.beforeEach(async (to, from, next) => {
   const allowedRoles = to.meta.roles
 
   if (requiresAuth) {
-    const user = auth.currentUser
+    const user = await getCurrentUser()
     if (!user) {
       alert("You must be logged in to access this page.")
       next('/firelogin')
