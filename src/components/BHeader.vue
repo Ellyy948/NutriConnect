@@ -17,6 +17,9 @@
         <li class="nav-item">
           <router-link to="/getrecipecount" class="nav-link" active-class="active">Get Recipe Count</router-link>
         </li>
+        <li class="nav-item">
+          <router-link to="/emailsend" class="nav-link" active-class="active">Send Email</router-link>
+        </li>
 
         <li class="nav-item">
           <router-link to="/dashboard" class="nav-link" active-class="active">Admin Dashboard</router-link>

@@ -7,7 +7,7 @@
  * See a full list of supported triggers at https://firebase.google.com/docs/functions
  */
 
-const { setGlobalOptions } = require("firebase-functions");
+const { setGlobalOptions } = require("firebase-functions/v2");
 const { onRequest } = require("firebase-functions/v2/https");
 const logger = require("firebase-functions/logger");
 
@@ -16,6 +16,14 @@ admin.initializeApp();
 
 const cors = require("cors")({ origin: true });
 
+const functions = require('firebase-functions');
+const sgMail = require('@sendgrid/mail');
+
+try {
+    sgMail.setApiKey(process.env.SENDGRID_API_KEY || functions.config().sendgrid.key);
+} catch (e) {
+    logger.error("SendGrid init error:", e);
+}
 
 exports.countrecipes = onRequest((req, res) => {
     cors(req, res, async () => {
@@ -30,6 +38,54 @@ exports.countrecipes = onRequest((req, res) => {
             res.status(500).send("Error counting recipes");
         }
     });
+});
+
+exports.sendEmail = onRequest(async (req, res) => {
+    // Handle CORS manually to support preflight requests
+    res.set("Access-Control-Allow-Origin", "*");
+    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
+
+    // Handle preflight OPTIONS request
+    if (req.method === "OPTIONS") {
+        return res.status(204).send(""); // No content
+    }
+    // cors(req, res, async () => {
+    try {
+        const { to, subject, text, html, attachment } = req.body;
+
+        if (!to || !subject || !text) {
+            return res.status(400).send("Missing required fields");
+        }
+
+        const msg = {
+            to,
+            from: "yushuwang54@gmail.com",
+            subject,
+            text,
+            html: html || `<p>${text}</p>`,
+        };
+
+        // If an attachment is provided (Base64)
+        if (attachment) {
+            msg.attachments = [
+                {
+                    content: attachment.content,
+                    filename: attachment.filename,
+                    type: attachment.type,
+                    disposition: "attachment",
+                },
+            ];
+        }
+
+        await sgMail.send(msg);
+        logger.info("Email sent successfully to:", to);
+        res.status(200).send({ message: "Email sent successfully!" });
+    } catch (error) {
+        logger.error("Error sending email:", error);
+        res.status(500).send({ error: "Failed to send email" });
+    }
+    // });
 });
 
 // For cost control, you can set the maximum number of containers that can be

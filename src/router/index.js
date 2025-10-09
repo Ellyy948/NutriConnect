@@ -10,6 +10,7 @@ import { auth, db } from "@/firebase/init"
 import { getDoc, doc } from "firebase/firestore"
 import RecipeList from "@/components/RecipeList.vue"
 import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
+import EmailForm from "@/views/EmailForm.vue"
 
 const routes = [
   {
@@ -53,6 +54,11 @@ const routes = [
     path: "/getrecipecount",
     name: "GetRecipeCount",
     component: GetRecipeCountView
+  },
+  {
+    path: "/emailsend",
+    name: "EmailSend",
+    component: EmailForm
   }
 ]
 
