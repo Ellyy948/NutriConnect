@@ -38,6 +38,7 @@
 
           <li class="nav-item" v-if="isLoggedIn && userRole === 'admin'">
             <router-link to="/dashboard" class="nav-link" active-class="active">Dashboard</router-link>
+            <!-- <router-link to="/admin/dashboard" class="nav-link" active-class="active">Dashboard</router-link> -->
           </li>
         </ul>
 

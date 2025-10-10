@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from "vue-router"
 import Home from '../views/HomeView.vue'
 import About from '../views/AboutView.vue'
-import Dashboard from '../views/DashboardView.vue'
+import Dashboard from '../views/Admin/DashboardView.vue'
 import FirebaseRegisterView from "@/views/FirebaseRegisterView.vue"
 import FirebaseSigninView from "@/views/FirebaseSigninView.vue"
 import { getAuth, onAuthStateChanged } from "firebase/auth"
@@ -12,6 +12,7 @@ import RecipeList from "@/components/RecipeList.vue"
 import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
 import MapView from "@/views/MapView.vue"
 import EventBookingView from "@/views/EventBookingView.vue"
+// import adminRoutes from "./adminRoutes.js"
 
 const routes = [
   {
@@ -30,6 +31,7 @@ const routes = [
     component: Dashboard,
     meta: { requiresAuth: true, roles: ['admin'] }
   },
+  // ...adminRoutes,
   {
     path: '/fireregister',
     name: 'FireRegister',

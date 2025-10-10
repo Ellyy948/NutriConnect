@@ -1,19 +1,9 @@
 <template>
-    <div class="container mt-5">
-        <div class="row">
-            <div class="col-md-8 offset-md-2 text-center">
-                <h1 class="text-center">Welcome to Admin Dashboard</h1>
-                <p class="text-center">Admin can manage user information here.</p>
-            </div>
+    <div class="container mt-1">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">User Management</h2>
+            <!-- <Button label="Clear All Users" icon="pi pi-trash" class="p-button-danger" @click="clearUsers" /> -->
         </div>
-
-        <div class="text-center mt-3">
-            <Button label="Export CSV" icon="pi pi-file" class="p-button-sm p-button-success me-2"
-                @click="exportToCSV(users)" />
-            <Button label="Export PDF" icon="pi pi-file-pdf" class="p-button-sm p-button-danger"
-                @click="exportToPDF(users)" />
-        </div>
-
         <div>
             <!-- Global Search -->
             <div class="flex justify-end mb-3">
@@ -105,19 +95,19 @@
             </DataTable>
         </div>
     </div>
+
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { collection, getDocs } from 'firebase/firestore'
-import { db } from '../firebase/init.js'
+import { db } from '../../firebase/init.js'
 import Button from 'primevue/button'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import users_mock_data from '@/assets/mock_data/users_mock_data.json'
 import InputText from 'primevue/inputtext';
 import Dialog from 'primevue/dialog';
-import { exportToCSV, exportToPDF } from '@/utils/exportData.js'
 
 const users = ref([])
 
@@ -203,9 +193,9 @@ const saveUserEdits = async () => {
     }
 };
 
-const clearUsers = () => {
-    localStorage.removeItem("userInformation")
-    users.value = []
-    alert('All users have been cleared!')
-}
+// const clearUsers = () => {
+//     localStorage.removeItem("userInformation")
+//     users.value = []
+//     alert('All users have been cleared!')
+// }
 </script>
