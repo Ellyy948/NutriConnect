@@ -11,6 +11,7 @@ import { getDoc, doc } from "firebase/firestore"
 import RecipeList from "@/components/RecipeList.vue"
 import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
 import MapView from "@/views/MapView.vue"
+import EventBookingView from "@/views/EventBookingView.vue"
 
 const routes = [
   {
@@ -59,6 +60,11 @@ const routes = [
     path: "/mapview",
     name: "MapView",
     component: MapView
+  },
+  {
+    path: "/events",
+    name: "Events",
+    component: EventBookingView
   }
 ]
 

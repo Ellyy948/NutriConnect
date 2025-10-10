@@ -1,39 +1,58 @@
 <template>
-  <div class="container">
-    <header class="d-flex justify-content-center py-3">
-      <ul class="nav nav-pills">
-        <li class="nav-item">
-          <router-link to="/" class="nav-link" active-class="active" aria-current="page">Home</router-link>
-        </li>
-        <li class="nav-item">
-          <router-link to="/about" class="nav-link" active-class="active">About Us</router-link>
-        </li>
-        <li class="nav-item">
-          <router-link to="/addrecipe" class="nav-link" active-class="active">Add Recipe</router-link>
-        </li>
-        <li class="nav-item">
-          <router-link to="/recipelist" class="nav-link" active-class="active">Recipe List</router-link>
-        </li>
-        <li class="nav-item">
-          <router-link to="/getrecipecount" class="nav-link" active-class="active">Get Recipe Count</router-link>
-        </li>
-        <li class="nav-item">
-          <router-link to="/mapview" class="nav-link" active-class="active">Map View</router-link>
-        </li>
+  <!-- ====== Navbar ====== -->
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <div class="container">
+      <!-- Brand -->
+      <router-link to="/" class="navbar-brand d-flex align-items-center">
+        <img src="@/components/images/NutriConnect_logo_simple.png" alt="Logo" width="40" height="40" class="me-2" />
+        <span>NutriConnect</span>
+      </router-link>
 
-        <li class="nav-item">
-          <router-link to="/dashboard" class="nav-link" active-class="active">Admin Dashboard</router-link>
-        </li>
+      <!-- Toggle Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Collapsible Menu -->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          <li class="nav-item">
+            <router-link to="/" class="nav-link" active-class="active" exact>Home</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/about" class="nav-link" active-class="active">About</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/recipelist" class="nav-link" active-class="active">Recipe List</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/events" class="nav-link" active-class="active">Events</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/dashboard" class="nav-link" active-class="active">Dashboard</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link to="/addrecipe" class="nav-link" active-class="active">Add Recipe</router-link>
+          </li>
+        </ul>
+
+        <!-- Search Form -->
+        <form class="d-flex" @submit.prevent>
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+            v-model="searchQuery" />
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
 
         <li class="nav-item" v-if="!isLoggedIn">
-          <router-link to="/firelogin" class="nav-link" active-class="active">Login</router-link>
+          <router-link to="/firelogin" class="btn btn-secondary" active-class="active">Login</router-link>
         </li>
         <li class="nav-item" v-if="isLoggedIn">
           <button @click="handleSignOut" class="btn btn-secondary">Sign Out</button>
         </li>
-      </ul>
-    </header>
-  </div>
+      </div>
+    </div>
+  </nav>
 </template>
 
 <script setup lang="ts">
@@ -41,7 +60,7 @@ import { getAuth, signOut } from "firebase/auth";
 import { onMounted, ref } from "vue";
 import { useRouter } from 'vue-router';
 
-
+const searchQuery = ref('')
 const isLoggedIn = ref(false);
 
 let auth;
@@ -61,7 +80,23 @@ onMounted(() => {
 const router = useRouter();
 const handleSignOut = () => {
   signOut(auth).then(() => {
-    router.push('/'); // Redirect to home
+    router.push('/');
   })
 }
 </script>
+
+<style scoped>
+body {
+  padding-top: 70px;
+  /* prevent navbar from overlapping content */
+}
+
+.navbar-brand {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.nav-link.active {
+  color: #00d4ff !important;
+}
+</style>
