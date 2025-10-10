@@ -10,7 +10,7 @@
       </div>
       <div class="carousel-inner">
         <div class="carousel-item active">
-          <Carousel1 />
+          <img src="@/components/images/food_multi.jpg" class="d-block w-100" alt="Carousel Image 1" />
           <div class="container">
             <div class="carousel-caption text-start">
               <h1>Welcome to Our App</h1>
@@ -20,7 +20,7 @@
           </div>
         </div>
         <div class="carousel-item">
-          <Carousel2 />
+          <img src="@/components/images/family1.jpg" class="d-block w-100" alt="Carousel Image 2" />
           <div class="container">
             <div class="carousel-caption">
               <h1>Another example headline.</h1>
@@ -30,7 +30,7 @@
           </div>
         </div>
         <div class="carousel-item">
-          <Carousel3 />
+          <img src="@/components/images/book1.jpg" class="d-block w-100" alt="Carousel Image 3" />
           <div class="container">
             <div class="carousel-caption text-end">
               <h1>One more for good measure.</h1>
@@ -53,9 +53,10 @@
     <!-- ====== Marketing / Featurettes ====== -->
     <div class="container marketing mt-5">
       <div class="row text-center">
-        <div class="col-lg-4" v-for="n in 3" :key="n">
-          <component :is="featureImages[n - 1]" />
-          <h2>Heading {{ n }}</h2>
+        <!-- Loop through the array of image paths -->
+        <div class="col-lg-4" v-for="(img, index) in featureImages" :key="index">
+          <img :src="img" alt="Feature image" class="rounded-circle mb-3" width="140" height="140" />
+          <h2>Heading {{ index + 1 }}</h2>
           <p>
             Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod.
             Nullam id dolor id nibh ultricies vehicula ut id elit.
@@ -76,7 +77,8 @@
           </p>
         </div>
         <div class="col-md-5">
-          <Feature1 />
+          <img src="@/components/images/recipe1.jpg"
+            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Feature 1" />
         </div>
       </div>
 
@@ -93,7 +95,8 @@
           </p>
         </div>
         <div class="col-md-5 order-md-1">
-          <Feature2 />
+          <img src="@/components/images/food_fresh.jpg"
+            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Feature 2" />
         </div>
       </div>
 
@@ -111,14 +114,11 @@
 </template>
 
 <script setup>
-import Carousel1 from '@/components/images/carousel1.vue';
-import Carousel2 from '@/components/images/carousel2.vue';
-import Carousel3 from '@/components/images/carousel3.vue';
-import Feature1 from '@/components/images/feature1.vue';
-import Feature2 from '@/components/images/feature2.vue';
-import Feature3 from '@/components/images/feature3.vue';
+import feature1 from '@/components/images/event1.jpg';
+import feature2 from '@/components/images/event2.jpg';
+import feature3 from '@/components/images/event3.jpg';
 
-const featureImages = [Feature3, Feature3, Feature3];
+const featureImages = [feature1, feature2, feature3];
 </script>
 
 <style scoped>
