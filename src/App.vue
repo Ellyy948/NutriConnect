@@ -6,7 +6,6 @@ import BHeader from './components/BHeader.vue';
 <template>
   <header>
     <BHeader />
-    <div class="navbar-spacer"></div>
   </header>
 
   <main>

@@ -37,7 +37,7 @@
         </li> -->
 
           <li class="nav-item" v-if="isLoggedIn && userRole === 'admin'">
-            <router-link to="/dashboard" class="nav-link" active-class="active">Dashboard</router-link>
+            <router-link to="/admin" class="nav-link" active-class="active">Dashboard</router-link>
             <!-- <router-link to="/admin/dashboard" class="nav-link" active-class="active">Dashboard</router-link> -->
           </li>
         </ul>
@@ -95,24 +95,3 @@ const handleSignOut = () => {
   signOut(auth).then(() => router.push('/'));
 };
 </script>
-
-<style scoped>
-.navbar-spacer {
-  height: 70px;
-}
-
-@media (max-width: 768px) {
-  .navbar-spacer {
-    height: 100px;
-  }
-}
-
-.navbar-brand {
-  font-weight: bold;
-  letter-spacing: 0.5px;
-}
-
-.nav-link.active {
-  color: #00d4ff !important;
-}
-</style>

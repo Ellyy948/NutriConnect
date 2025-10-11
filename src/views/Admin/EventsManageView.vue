@@ -1,79 +1,132 @@
 <template>
-    <div>
-        <h2>Manage Events</h2>
-        <Button label="Add Event" icon="pi pi-plus" class="p-button-success mb-3" @click="showAddDialog = true" />
+    <div class="container mt-4">
+        <h3 class="mb-3">Manage Events</h3>
+        <button class="btn btn-success mb-3" @click="showAddModal = true">Add Event</button>
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Country</th>
+                    <th>Date/Time</th>
+                    <th>Address</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="event in events" :key="event.id">
+                    <td>{{ event.companyName }}</td>
+                    <td>{{ event.country }}</td>
+                    <td>{{ event.datetime }}</td>
+                    <td>{{ event.streetAddress }}</td>
+                    <td>{{ event.latitude }}</td>
+                    <td>{{ event.longitude }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary me-1" @click="editEvent(event)">Edit</button>
+                        <button class="btn btn-sm btn-danger" @click="deleteEvent(event.id)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
-        <DataTable :value="events" responsiveLayout="scroll">
-            <Column field="id" header="ID"></Column>
-            <Column field="title" header="Title"></Column>
-            <Column field="date" header="Date"></Column>
-            <Column header="Actions">
-                <template #body="{ data }">
-                    <Button icon="pi pi-pencil" class="p-button-sm me-2" @click="editEvent(data)" />
-                    <Button icon="pi pi-trash" class="p-button-sm p-button-danger" @click="deleteEvent(data)" />
-                </template>
-            </Column>
-        </DataTable>
-
-        <Dialog v-model:visible="showAddDialog" header="Add/Edit Event">
-            <div class="p-fluid">
-                <div class="p-field">
-                    <label>Title</label>
-                    <InputText v-model="eventTitle" />
-                </div>
-                <div class="p-field">
-                    <label>Date</label>
-                    <InputText v-model="eventDate" />
+        <!-- Add/Edit Modal -->
+        <div v-if="showAddModal || showEditModal" class="modal-backdrop">
+            <div class="modal-dialog">
+                <div class="modal-content p-3">
+                    <h5>{{ showEditModal ? 'Edit Event' : 'Add Event' }}</h5>
+                    <form @submit.prevent="showEditModal ? updateEvent() : addEvent()">
+                        <input v-model="form.companyName" class="form-control mb-2" placeholder="Company Name"
+                            required />
+                        <input v-model="form.country" class="form-control mb-2" placeholder="Country" required />
+                        <input v-model="form.datetime" class="form-control mb-2" placeholder="Date/Time" required />
+                        <input v-model="form.streetAddress" class="form-control mb-2" placeholder="Street Address"
+                            required />
+                        <input v-model="form.latitude" class="form-control mb-2" placeholder="Latitude" required />
+                        <input v-model="form.longitude" class="form-control mb-2" placeholder="Longitude" required />
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-secondary me-2" @click="closeModal">Cancel</button>
+                            <button type="submit" class="btn btn-success">{{ showEditModal ? 'Update' : 'Add'
+                                }}</button>
+                        </div>
+                    </form>
                 </div>
             </div>
-
-            <template #footer>
-                <Button label="Cancel" @click="showAddDialog = false" class="p-button-text" />
-                <Button label="Save" @click="saveEvent" class="p-button-primary" />
-            </template>
-        </Dialog>
+        </div>
     </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import Button from 'primevue/button'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Dialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
+import eventsData from '@/assets/mock_data/event_info.json'
 
-const events = ref([{ id: 1, title: 'Nutrition Workshop', date: '2025-10-15' }])
-const showAddDialog = ref(false)
-const eventTitle = ref('')
-const eventDate = ref('')
-const editingEvent = ref(null)
+const events = ref([...eventsData])
+const showAddModal = ref(false)
+const showEditModal = ref(false)
+const form = ref({
+    id: '',
+    companyName: '',
+    country: '',
+    datetime: '',
+    latitude: '',
+    longitude: '',
+    streetAddress: ''
+})
 
-const saveEvent = () => {
-    if (editingEvent.value) {
-        editingEvent.value.title = eventTitle.value
-        editingEvent.value.date = eventDate.value
-    } else {
-        events.value.push({ id: Date.now(), title: eventTitle.value, date: eventDate.value })
+const closeModal = () => {
+    showAddModal.value = false
+    showEditModal.value = false
+    form.value = {
+        id: '',
+        companyName: '',
+        country: '',
+        datetime: '',
+        latitude: '',
+        longitude: '',
+        streetAddress: ''
     }
-    resetDialog()
+}
+
+const addEvent = () => {
+    const newEvent = { ...form.value, id: Date.now().toString() }
+    events.value.push(newEvent)
+    closeModal()
 }
 
 const editEvent = (event) => {
-    editingEvent.value = event
-    eventTitle.value = event.title
-    eventDate.value = event.date
-    showAddDialog.value = true
+    form.value = { ...event }
+    showEditModal.value = true
 }
 
-const deleteEvent = (event) => {
-    events.value = events.value.filter(e => e.id !== event.id)
+const updateEvent = () => {
+    const idx = events.value.findIndex(e => e.id === form.value.id)
+    if (idx !== -1) events.value[idx] = { ...form.value }
+    closeModal()
 }
 
-const resetDialog = () => {
-    eventTitle.value = ''
-    eventDate.value = ''
-    editingEvent.value = null
-    showAddDialog.value = false
+const deleteEvent = (id) => {
+    events.value = events.value.filter(e => e.id !== id)
 }
 </script>
+
+<style scoped>
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+}
+
+.modal-dialog {
+    background: #fff;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 100%;
+}
+</style>

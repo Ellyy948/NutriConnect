@@ -1,5 +1,3 @@
-import { createRouter, createWebHashHistory } from "vue-router";
-
 import AdminDashboardView from "@/views/Admin/DashboardView.vue";
 
 import DashboardChartView from '@/views/Admin/DashboardChartView.vue'
@@ -11,9 +9,10 @@ const adminRoutes = [
     {
         path: "/admin",
         component: AdminDashboardView,
+        meta: { requiresAuth: true, roles: ['admin'] },
         children: [
             {
-                path: "dashboard",
+                path: "",
                 name: "DashboardChart",
                 component: DashboardChartView,
             },

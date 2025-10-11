@@ -12,7 +12,7 @@ import RecipeList from "@/components/RecipeList.vue"
 import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
 import MapView from "@/views/MapView.vue"
 import EventBookingView from "@/views/EventBookingView.vue"
-// import adminRoutes from "./adminRoutes.js"
+import adminRoutes from "./adminRoutes.js"
 
 const routes = [
   {
@@ -25,13 +25,7 @@ const routes = [
     name: 'About',
     component: About
   },
-  {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: Dashboard,
-    meta: { requiresAuth: true, roles: ['admin'] }
-  },
-  // ...adminRoutes,
+  ...adminRoutes,
   {
     path: '/fireregister',
     name: 'FireRegister',

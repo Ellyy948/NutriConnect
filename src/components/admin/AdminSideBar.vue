@@ -1,35 +1,47 @@
 <template>
-    <!-- <div class="dashboard-container d-flex">
-        <Sidebar />
-        <main class="flex-grow-1 p-3">
-            <router-view /> 
-        </main>
-    </div> -->
-    <nav class="sidebar bg-light p-3 border-end">
-        <h4 class="text-center mb-4">Admin Panel</h4>
-        <ul class="nav flex-column">
-            <li><button class="btn w-100 text-start mb-2" @click="$emit('navigate', DashboardChartView)">📊
-                    Dashboard</button></li>
-            <li><button class="btn w-100 text-start mb-2" @click="$emit('navigate', UsersTableView)">👥 Users</button>
-            </li>
-            <li><button class="btn w-100 text-start mb-2" @click="$emit('navigate', EventsManagementView)">📅
-                    Events</button></li>
-            <li><button class="btn w-100 text-start" @click="$emit('navigate', ReportsView)">📄 Reports</button></li>
-        </ul>
-    </nav>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block bg-dark sidebar py-4">
+                <div class="position-sticky">
+                    <h2 class="text-light text-center mb-4">Admin Panel</h2>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2">
+                            <router-link to="/admin" class="nav-link text-light">Dashboard</router-link>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <router-link to="/admin/users" class="nav-link text-light">Users</router-link>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <router-link to="/admin/events" class="nav-link text-light">Events</router-link>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <router-link to="/admin/reports" class="nav-link text-light">Reports</router-link>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 bg-light">
+                <router-view />
+            </main>
+        </div>
+    </div>
 </template>
 
 <script setup>
-// import Sidebar from "@/components/admin/AdminSideBar.vue";
-import DashboardChartView from '@/views/Admin/DashboardChartView.vue'
-import UsersTableView from '@/views/Admin/UserTableView.vue'
-import EventsManagementView from '@/views/Admin/EventsManageView.vue'
-import ReportsView from '@/views/Admin/ReportView.vue'
+
 </script>
 
 <style scoped>
-.dashboard-container {
-    display: flex;
-    height: 100vh;
+.sidebar {
+    min-height: 100vh;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background-color: #495057;
+    border-radius: 5px;
 }
 </style>

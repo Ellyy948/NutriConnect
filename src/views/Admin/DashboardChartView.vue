@@ -1,33 +1,40 @@
+<!-- src/views/Admin/DashboardChartView.vue -->
 <template>
-    <div>
-        <h2>Admin Dashboard</h2>
-        <canvas id="myChart"></canvas>
+    <div class="bg-white p-4 rounded shadow-sm">
+        <h1 class="h4 mb-4 fw-bold">Dashboard Overview</h1>
+        <div class="chart-container" style="position: relative; height:60vh; width:100%">
+            <canvas id="adminChart"></canvas>
+        </div>
     </div>
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import Chart from 'chart.js/auto'
+import { onMounted } from "vue"
+import Chart from "chart.js/auto"
 
 onMounted(() => {
-    const ctx = document.getElementById('myChart')
+    const ctx = document.getElementById("adminChart")
     new Chart(ctx, {
-        type: 'line',
+        type: "bar",
         data: {
-            labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            datasets: [{
-                label: 'Weekly Visits',
-                data: [15339, 21345, 18483, 24003, 23489, 24092, 12034],
-                borderColor: '#007bff',
-                backgroundColor: 'transparent',
-                borderWidth: 3,
-                pointBackgroundColor: '#007bff'
-            }]
+            labels: ["Users", "Events", "Reports"],
+            datasets: [
+                {
+                    label: "Activity Summary",
+                    data: [120, 80, 30],
+                    backgroundColor: "rgba(54, 162, 235, 0.5)",
+                    borderColor: "rgb(54, 162, 235)",
+                    borderWidth: 1
+                },
+            ],
         },
         options: {
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: false } }
-        }
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true },
+            },
+        },
     })
 })
 </script>
