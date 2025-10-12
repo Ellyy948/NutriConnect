@@ -100,12 +100,12 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { collection, getDocs } from 'firebase/firestore'
+import { collection, getDocs, doc, updateDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../../firebase/init.js'
 import Button from 'primevue/button'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-import users_mock_data from '@/assets/mock_data/users_mock_data.json'
+// import users_mock_data from '@/assets/mock_data/users_mock_data.json'
 import InputText from 'primevue/inputtext';
 import Dialog from 'primevue/dialog';
 
@@ -126,9 +126,10 @@ const filters = ref({
 const fetchUsers = async () => {
     try {
         const usersSnap = await getDocs(collection(db, 'users'));
-        const usersFirestore = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        users.value = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+        // const usersFirestore = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
-        users.value = [...users_mock_data, ...usersFirestore]; // Combine mock + Firestore
+        // users.value = [...users_mock_data, ...usersFirestore]; // Combine mock + Firestore
     } catch (err) {
         console.error('Error fetching users:', err);
     }

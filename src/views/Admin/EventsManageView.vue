@@ -1,132 +1,133 @@
 <template>
-    <div class="container mt-4">
-        <h3 class="mb-3">Manage Events</h3>
-        <button class="btn btn-success mb-3" @click="showAddModal = true">Add Event</button>
-        <table class="table table-bordered table-hover">
-            <thead>
-                <tr>
-                    <th>Company</th>
-                    <th>Country</th>
-                    <th>Date/Time</th>
-                    <th>Address</th>
-                    <th>Latitude</th>
-                    <th>Longitude</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="event in events" :key="event.id">
-                    <td>{{ event.companyName }}</td>
-                    <td>{{ event.country }}</td>
-                    <td>{{ event.datetime }}</td>
-                    <td>{{ event.streetAddress }}</td>
-                    <td>{{ event.latitude }}</td>
-                    <td>{{ event.longitude }}</td>
-                    <td>
-                        <button class="btn btn-sm btn-primary me-1" @click="editEvent(event)">Edit</button>
-                        <button class="btn btn-sm btn-danger" @click="deleteEvent(event.id)">Delete</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <!-- Add/Edit Modal -->
-        <div v-if="showAddModal || showEditModal" class="modal-backdrop">
-            <div class="modal-dialog">
-                <div class="modal-content p-3">
-                    <h5>{{ showEditModal ? 'Edit Event' : 'Add Event' }}</h5>
-                    <form @submit.prevent="showEditModal ? updateEvent() : addEvent()">
-                        <input v-model="form.companyName" class="form-control mb-2" placeholder="Company Name"
-                            required />
-                        <input v-model="form.country" class="form-control mb-2" placeholder="Country" required />
-                        <input v-model="form.datetime" class="form-control mb-2" placeholder="Date/Time" required />
-                        <input v-model="form.streetAddress" class="form-control mb-2" placeholder="Street Address"
-                            required />
-                        <input v-model="form.latitude" class="form-control mb-2" placeholder="Latitude" required />
-                        <input v-model="form.longitude" class="form-control mb-2" placeholder="Longitude" required />
-                        <div class="d-flex justify-content-end">
-                            <button type="button" class="btn btn-secondary me-2" @click="closeModal">Cancel</button>
-                            <button type="submit" class="btn btn-success">{{ showEditModal ? 'Update' : 'Add'
-                                }}</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+    <div class="p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-2xl font-bold">Manage Events</h1>
+            <router-link to="/admin/events/addevents" class="add-event-btn">
+                Add Event
+            </router-link>
         </div>
+
+        <!-- Global Search -->
+        <div class="flex justify-end mb-3">
+            <InputText v-model="filters['global'].value" placeholder="Keyword Search" class="p-inputtext-sm" />
+        </div>
+
+        <!-- Events DataTable -->
+        <DataTable v-model:filters="filters" :value="events" paginator :rows="10" filterDisplay="row" dataKey="id"
+            :globalFilterFields="['topic', 'datetime', 'streetAddress', 'shortDescription']"
+            class="p-datatable-gridlines" responsiveLayout="scroll">
+            <!-- Columns -->
+            <Column field="topic" header="Event Name" sortable filter filterField="topic">
+                <template #body="{ data }">{{ data.topic }}</template>
+                <template #filter="{ filterModel, filterCallback }">
+                    <InputText v-model="filterModel.value" @input="filterCallback()"
+                        placeholder="Search by Event Name" />
+                </template>
+            </Column>
+
+            <Column field="datetime" header="Date" sortable filter filterField="datetime">
+                <template #body="{ data }">{{ data.datetime }}</template>
+                <template #filter="{ filterModel, filterCallback }">
+                    <InputText v-model="filterModel.value" @input="filterCallback()" placeholder="Search by Date" />
+                </template>
+            </Column>
+
+            <Column field="streetAddress" header="Street Address" sortable filter filterField="streetAddress">
+                <template #body="{ data }">{{ data.streetAddress }}</template>
+                <template #filter="{ filterModel, filterCallback }">
+                    <InputText v-model="filterModel.value" @input="filterCallback()" placeholder="Search by Address" />
+                </template>
+            </Column>
+
+            <Column field="shortDescription" header="Description" sortable filter filterField="shortDescription">
+                <template #body="{ data }">{{ data.shortDescription }}</template>
+                <template #filter="{ filterModel, filterCallback }">
+                    <InputText v-model="filterModel.value" @input="filterCallback()"
+                        placeholder="Search by Description" />
+                </template>
+            </Column>
+
+            <!-- Actions Column -->
+            <Column header="Actions" style="min-width: 10rem">
+                <template #body="{ data }">
+                    <Button icon="pi pi-pencil" class="p-button-sm p-mr-2" @click="editEvent(data)" />
+                    <Button icon="pi pi-trash" class="p-button-sm p-button-danger" @click="deleteEvent(data.id)" />
+                </template>
+            </Column>
+        </DataTable>
     </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import eventsData from '@/assets/mock_data/event_info.json'
+import { ref, onMounted } from 'vue'
+import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore'
+import { db } from '@/firebase/init.js'
+import { useRouter } from 'vue-router'
+import mockEvents from '@/assets/mock_data/event_info.json'
 
-const events = ref([...eventsData])
-const showAddModal = ref(false)
-const showEditModal = ref(false)
-const form = ref({
-    id: '',
-    companyName: '',
-    country: '',
-    datetime: '',
-    latitude: '',
-    longitude: '',
-    streetAddress: ''
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import InputText from 'primevue/inputtext'
+import Button from 'primevue/button'
+
+const events = ref([])
+const router = useRouter()
+
+const filters = ref({
+    global: { value: null, matchMode: 'contains' },
+    topic: { value: null, matchMode: 'contains' },
+    datetime: { value: null, matchMode: 'contains' },
+    streetAddress: { value: null, matchMode: 'contains' },
+    shortDescription: { value: null, matchMode: 'contains' },
 })
 
-const closeModal = () => {
-    showAddModal.value = false
-    showEditModal.value = false
-    form.value = {
-        id: '',
-        companyName: '',
-        country: '',
-        datetime: '',
-        latitude: '',
-        longitude: '',
-        streetAddress: ''
+// Fetch events from Firestore and combine with mock data
+const fetchEvents = async () => {
+    try {
+        const querySnapshot = await getDocs(collection(db, 'Events'))
+        const firestoreEvents = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+        events.value = [...mockEvents, ...firestoreEvents]
+    } catch (err) {
+        console.error('Error fetching events:', err)
     }
 }
 
-const addEvent = () => {
-    const newEvent = { ...form.value, id: Date.now().toString() }
-    events.value.push(newEvent)
-    closeModal()
+// Delete event
+const deleteEvent = async (id) => {
+    if (confirm('Are you sure you want to delete this event?')) {
+        try {
+            await deleteDoc(doc(db, 'Events', id))
+            events.value = events.value.filter(e => e.id !== id)
+        } catch (err) {
+            console.error('Error deleting event:', err)
+        }
+    }
 }
 
+// Edit event
 const editEvent = (event) => {
-    form.value = { ...event }
-    showEditModal.value = true
+    router.push({ name: 'AddEvent', query: { id: event.id } })
 }
 
-const updateEvent = () => {
-    const idx = events.value.findIndex(e => e.id === form.value.id)
-    if (idx !== -1) events.value[idx] = { ...form.value }
-    closeModal()
-}
-
-const deleteEvent = (id) => {
-    events.value = events.value.filter(e => e.id !== id)
-}
+onMounted(fetchEvents)
 </script>
 
 <style scoped>
-.modal-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1050;
+.add-event-btn {
+    display: inline-block;
+    background-color: #1645a3;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
 }
 
-.modal-dialog {
-    background: #fff;
-    border-radius: 8px;
-    max-width: 400px;
-    width: 100%;
+.add-event-btn:hover {
+    background-color: #15803d;
+}
+
+.p-datatable-gridlines {
+    border: 1px solid #ccc;
 }
 </style>

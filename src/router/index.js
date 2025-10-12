@@ -13,6 +13,7 @@ import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
 import MapView from "@/views/MapView.vue"
 import EventBookingView from "@/views/EventBookingView.vue"
 import adminRoutes from "./adminRoutes.js"
+import EventDetailView from "@/views/EventDetailView.vue"
 
 const routes = [
   {
@@ -61,6 +62,12 @@ const routes = [
     path: "/events",
     name: "Events",
     component: EventBookingView
+  },
+  {
+    path: '/events/:id',
+    name: 'event-detail',
+    component: EventDetailView,
+    props: true
   }
 ]
 

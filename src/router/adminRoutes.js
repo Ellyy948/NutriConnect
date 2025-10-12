@@ -4,6 +4,8 @@ import DashboardChartView from '@/views/Admin/DashboardChartView.vue'
 import UserTableView from '@/views/Admin/UserTableView.vue'
 import EventsManageView from '@/views/Admin/EventsManageView.vue'
 import ReportView from '@/views/Admin/ReportView.vue'
+import AddEvent from "@/views/Admin/AddEvent.vue";
+import MapSelectView from "@/views/Admin/MapSelectView.vue";
 
 const adminRoutes = [
     {
@@ -31,6 +33,16 @@ const adminRoutes = [
                 name: "DashboardReports",
                 component: ReportView,
             },
+            {
+                path: "events/addevents",
+                name: "AddEvent",
+                component: AddEvent
+            },
+            {
+                path: "events/addevents/map-select",
+                name: "MapSelect",
+                component: MapSelectView
+            }
         ],
     },
 ];
