@@ -28,7 +28,7 @@
 <script>
 import { ref } from 'vue'
 import { db } from '../firebase/init.js'
-import { collection, addDoc } from "firebase/firestore"
+import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 import RecipeList from '../components/RecipeList.vue'
 import { sanitizeInput } from '../utils/sanitizer.js'
 
@@ -43,12 +43,14 @@ export default {
                 const docRef = await addDoc(collection(db, 'Recipes'), {
                     topic: sanitizeInput(recipeTopic.value),
                     shortDescription: sanitizeInput(shortDescription.value),
-                    ingredients: sanitizeInput(ingredients.value)
+                    ingredients: sanitizeInput(ingredients.value),
+                    createdAt: serverTimestamp()
                 });
                 console.log('Document written with ID: ', docRef.id);
                 recipeTopic.value = '';
                 shortDescription.value = '';
                 ingredients.value = '';
+
             } catch (e) {
                 console.error('Error adding document: ', e);
             }
