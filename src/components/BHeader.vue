@@ -32,6 +32,9 @@
           <li class="nav-item">
             <router-link to="/addrecipe" class="nav-link" active-class="active">Add Recipe</router-link>
           </li>
+          <li class="nav-item">
+            <router-link to="/my-bookings" class="nav-link" active-class="active">My Appointments</router-link>
+          </li>
           <!-- <li class="nav-item">
           <router-link to="/mapview" class="nav-link" active-class="active">Map View</router-link>
         </li> -->

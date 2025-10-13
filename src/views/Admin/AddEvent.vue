@@ -22,6 +22,13 @@
                             required />
                     </div>
 
+                    <!-- duration -->
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">Duration (hours)</label>
+                        <input type="number" id="duration" class="form-control" v-model="event.duration"
+                            placeholder="Enter event duration in hours" min="1" required />
+                    </div>
+
                     <!-- Street Address -->
                     <div class="mb-3">
                         <label for="streetAddress" class="form-label">Street Address</label>
@@ -70,6 +77,8 @@ const event = ref({
     longitude: "",
     suburb: "",
     postcode: "",
+    capacity: "",
+    duration: "",
 });
 
 const isEditing = ref(false);

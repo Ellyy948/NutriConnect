@@ -1,7 +1,6 @@
 import { createRouter, createWebHashHistory } from "vue-router"
 import Home from '../views/HomeView.vue'
 import About from '../views/AboutView.vue'
-import Dashboard from '../views/Admin/DashboardView.vue'
 import FirebaseRegisterView from "@/views/FirebaseRegisterView.vue"
 import FirebaseSigninView from "@/views/FirebaseSigninView.vue"
 import { getAuth, onAuthStateChanged } from "firebase/auth"
@@ -14,6 +13,8 @@ import MapView from "@/views/MapView.vue"
 import EventBookingView from "@/views/EventBookingView.vue"
 import adminRoutes from "./adminRoutes.js"
 import EventDetailView from "@/views/EventDetailView.vue"
+import UserAppointmentsView from "@/views/User/UserAppointmentsView.vue"
+import BookEventView from "@/views/BookEventView.vue"
 
 const routes = [
   {
@@ -68,6 +69,17 @@ const routes = [
     name: 'event-detail',
     component: EventDetailView,
     props: true
+  },
+  {
+    path: "/bookevent/:id",
+    name: "BookEvent",
+    component: BookEventView
+  },
+  {
+    path: "/my-bookings",
+    name: "MyBookings",
+    component: UserAppointmentsView,
+    meta: { requiresAuth: true, roles: ['admin', 'user'] }
   }
 ]
 

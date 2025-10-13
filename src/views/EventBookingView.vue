@@ -21,11 +21,14 @@
                             <strong>Location:</strong>
                             {{ event.streetAddress }}, {{ event.country }}
                         </p>
-                        <div :id="'mapbox-' + event.id" class="mb-2" style="height: 200px"></div>
+                        <!-- <div :id="'mapbox-' + event.id" class="mb-2" style="height: 200px"></div> -->
                         <div class="d-flex flex-column gap-2">
-                            <button class="btn btn-primary w-100" @click="bookEvent(event)">
+                            <button class="btn btn-primary w-100" @click="goToBookEvent(event)">
                                 Book Event
                             </button>
+                            <!-- <button class="btn btn-primary w-100" @click="bookEvent(event)">
+                                Book Event
+                            </button> -->
                             <!-- <button class="btn btn-outline-secondary w-100" @click="viewEventDetail(event)">
                                 Show More
                             </button> -->
@@ -57,6 +60,7 @@
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { db } from '@/firebase/init.js'
+import { getAuth } from 'firebase/auth'
 import { collection, getDocs } from 'firebase/firestore'
 import mapboxgl from 'mapbox-gl'
 import mockEvents from '@/assets/mock_data/event_info.json'
@@ -135,24 +139,36 @@ watch([paginatedEvents], async () => {
 })
 
 // Booking
-const bookEvent = async event => {
-    const userEmail = localStorage.getItem('userEmail')
-    try {
-        const res = await fetch('https://us-central1-yushu-nutriconnect-c4209.cloudfunctions.net/sendEmail', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                to: userEmail,
-                subject: `Your Ticket for ${event.companyName}`,
-                text: `Thank you for booking!\n\nEvent: ${event.companyName}\nDate: ${event.datetime}\nLocation: ${event.streetAddress}, ${event.country}`
-            })
-        })
-        const data = await res.json()
-        bookingMsg.value = data.success ? 'Booking successful! Confirmation email sent.' : 'Booking failed.'
-    } catch {
-        bookingMsg.value = 'Booking failed. Please try again.'
+const goToBookEvent = (event) => {
+    const auth = getAuth()
+    const user = auth.currentUser
+
+    if (!user) {
+        alert('Please log in first to book events.')
+        return
     }
+
+    // Navigate to BookEventView with eventId as param
+    router.push({ name: 'BookEvent', params: { id: event.id } })
 }
+// const bookEvent = async event => {
+//     const userEmail = localStorage.getItem('userEmail')
+//     try {
+//         const res = await fetch('https://us-central1-yushu-nutriconnect-c4209.cloudfunctions.net/sendEmail', {
+//             method: 'POST',
+//             headers: { 'Content-Type': 'application/json' },
+//             body: JSON.stringify({
+//                 to: userEmail,
+//                 subject: `Your Ticket for ${event.companyName}`,
+//                 text: `Thank you for booking!\n\nEvent: ${event.companyName}\nDate: ${event.datetime}\nLocation: ${event.streetAddress}, ${event.country}`
+//             })
+//         })
+//         const data = await res.json()
+//         bookingMsg.value = data.success ? 'Booking successful! Confirmation email sent.' : 'Booking failed.'
+//     } catch {
+//         bookingMsg.value = 'Booking failed. Please try again.'
+//     }
+// }
 
 // Navigate to details page
 // const viewEventDetail = event => {
