@@ -41,12 +41,11 @@
 
           <li class="nav-item" v-if="isLoggedIn && userRole === 'admin'">
             <router-link to="/admin" class="nav-link" active-class="active">Dashboard</router-link>
-            <!-- <router-link to="/admin/dashboard" class="nav-link" active-class="active">Dashboard</router-link> -->
           </li>
         </ul>
 
         <!-- Search Form -->
-        <form class="d-flex" @submit.prevent>
+        <form class="d-flex" @submit.prevent="handleSearch">
           <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
             v-model="searchQuery" />
           <button class="btn btn-outline-success" type="submit">
@@ -96,5 +95,12 @@ onMounted(() => {
 
 const handleSignOut = () => {
   signOut(auth).then(() => router.push('/'));
+};
+
+const handleSearch = () => {
+  const query = searchQuery.value.trim();
+  if (query) {
+    router.push({ path: '/search', query: { q: query } });
+  }
 };
 </script>

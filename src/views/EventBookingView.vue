@@ -63,7 +63,6 @@ import { db } from '@/firebase/init.js'
 import { getAuth } from 'firebase/auth'
 import { collection, getDocs } from 'firebase/firestore'
 import mapboxgl from 'mapbox-gl'
-import mockEvents from '@/assets/mock_data/event_info.json'
 
 const events = ref([])
 const searchQuery = ref('')
@@ -79,8 +78,6 @@ mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN
 const fetchEvents = async () => {
     const snapshot = await getDocs(collection(db, 'Events'))
     const firestoreEvents = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-    // events.value = [...mockEvents, ...firestoreEvents]
-    // events.value = mockEvents
     events.value = firestoreEvents
 }
 
