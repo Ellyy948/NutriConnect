@@ -1,6 +1,12 @@
 <template>
     <div class="container mt-5">
-        <h2 class="mb-4 text-center">Book Event</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-center flex-grow-1 mb-0">Book Event</h2>
+            <button class="btn btn-outline-secondary ms-3" @click="goBack">
+                Back to Events
+            </button>
+        </div>
+        <!-- <h2 class="mb-4 text-center">Book Event</h2> -->
 
         <div v-if="event">
             <p><strong>Topic:</strong> {{ event.topic }}</p>
@@ -57,7 +63,7 @@ onMounted(async () => {
         event.value = eventSnap.data()
         event.value.id = eventSnap.id
 
-        // ✅ Check if user already booked this event
+        // Check if user already booked this event
         const appointmentsRef = collection(db, `users/${userId}/appointments`)
         const snapshot = await getDocs(appointmentsRef)
         hasBooked.value = snapshot.docs.some(doc => doc.data().eventId === event.value.id)
@@ -71,7 +77,7 @@ const bookEvent = async () => {
     isBooking.value = true
 
     try {
-        // 1️⃣ Check time conflicts
+        // 1. Check time conflicts
         const appointmentsRef = collection(db, `users/${userId}/appointments`)
         const snapshot = await getDocs(appointmentsRef)
 
@@ -94,7 +100,7 @@ const bookEvent = async () => {
             return
         }
 
-        // 3️⃣ Add appointment
+        // 2. Add appointment
         const endDatetime = new Date(newEndMs).toISOString()
         await addDoc(appointmentsRef, {
             eventId: event.value.id,
@@ -107,7 +113,7 @@ const bookEvent = async () => {
             createdAt: new Date()
         })
 
-        // 4️⃣ Increment booked count
+        // 3. Increment booked count
         const eventRef = doc(db, 'Events', event.value.id)
         await updateDoc(eventRef, { bookedCount: increment(1) })
 
@@ -123,5 +129,9 @@ const bookEvent = async () => {
         success.value = false
         isBooking.value = false
     }
+}
+
+const goBack = () => {
+    router.push('/events')
 }
 </script>

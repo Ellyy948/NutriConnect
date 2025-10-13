@@ -47,7 +47,7 @@ const calendarRef = ref(null)
 const auth = getAuth()
 let userId = null
 
-// 🔹 Fetch appointments and detect conflicts
+// Fetch appointments and detect conflicts
 const fetchBookings = async () => {
     const user = auth.currentUser
     if (!user) return
@@ -65,7 +65,7 @@ const fetchBookings = async () => {
         },
     }))
 
-    // ✅ Detect conflicts
+    // Detect conflicts
     for (let i = 0; i < fetchedEvents.length; i++) {
         for (let j = i + 1; j < fetchedEvents.length; j++) {
             if (fetchedEvents[i].start === fetchedEvents[j].start) {
@@ -87,7 +87,7 @@ const updateCalendar = () => {
     }
 }
 
-// 🔹 Handle click on calendar event
+// Handle click on calendar event
 const handleEventClick = (info) => {
     selectedEvent.value = {
         id: info.event.id,
@@ -101,7 +101,7 @@ const closeModal = () => {
     selectedEvent.value = null
 }
 
-// 🔹 Cancel a booking
+// Cancel a booking
 const cancelBooking = async (eventId) => {
     try {
         await deleteDoc(doc(db, `users/${userId}/appointments/${eventId}`))
@@ -116,7 +116,7 @@ const cancelBooking = async (eventId) => {
     }
 }
 
-// 🔹 FullCalendar options
+// FullCalendar options
 const calendarOptions = ref({
     plugins: [dayGridPlugin, interactionPlugin],
     initialView: 'dayGridMonth',

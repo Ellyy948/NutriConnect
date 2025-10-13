@@ -15,6 +15,7 @@ import adminRoutes from "./adminRoutes.js"
 import EventDetailView from "@/views/EventDetailView.vue"
 import UserAppointmentsView from "@/views/User/UserAppointmentsView.vue"
 import BookEventView from "@/views/BookEventView.vue"
+import SearchView from "@/views/SearchView.vue"
 
 const routes = [
   {
@@ -80,6 +81,11 @@ const routes = [
     name: "MyBookings",
     component: UserAppointmentsView,
     meta: { requiresAuth: true, roles: ['admin', 'user'] }
+  },
+  {
+    path: "/search",
+    name: "Search",
+    component: SearchView
   }
 ]
 

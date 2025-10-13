@@ -16,7 +16,7 @@ import BHeader from './components/BHeader.vue';
 <style>
 /* Responsive spacer matching navbar height */
 .navbar-spacer {
-  height: 70px;
+  height: 60px;
   /* default desktop height */
 }
 
