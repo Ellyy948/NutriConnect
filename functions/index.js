@@ -16,6 +16,101 @@ admin.initializeApp();
 
 const cors = require("cors")({ origin: true });
 
+const functions = require("firebase-functions");
+const sgMail = require("@sendgrid/mail");
+try {
+    sgMail.setApiKey(process.env.SENDGRID_API_KEY || functions.config().sendgrid.key);
+} catch (e) {
+    logger.error("SendGrid init error:", e);
+}
+exports.sendEmail = onRequest(async (req, res) => {
+    // Handle CORS manually to support preflight requests
+    res.set("Access-Control-Allow-Origin", "*");
+    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
+
+    // Handle preflight OPTIONS request
+    if (req.method === "OPTIONS") {
+        return res.status(204).send(""); // No content
+    }
+    // cors(req, res, async () => {
+    try {
+        const { to, subject, text, html, attachment } = req.body;
+
+        if (!to || !subject || !text) {
+            return res.status(400).send("Missing required fields");
+        }
+
+        const msg = {
+            to,
+            from: "yushuwang54@gmail.com",
+            subject,
+            text,
+            html: html || `<p>${text}</p>`,
+        };
+
+        // If an attachment is provided (Base64)
+        if (attachment) {
+            msg.attachments = [
+                {
+                    content: attachment.content,
+                    filename: attachment.filename,
+                    type: attachment.type,
+                    disposition: "attachment",
+                },
+            ];
+        }
+
+        await sgMail.send(msg);
+        logger.info("Email sent successfully to:", to);
+        res.status(200).send({ message: "Email sent successfully!" });
+    } catch (error) {
+        logger.error("Error sending email:", error);
+        res.status(500).send({ error: "Failed to send email" });
+    }
+
+});
+// sgMail.setApiKey(functions.config().sendgrid.key);
+
+
+// exports.sendContact = functions.https.onRequest(async (req, res) => {
+//     res.set("Access-Control-Allow-Origin", "*");
+//     res.set("Access-Control-Allow-Methods", "POST");
+//     res.set("Access-Control-Allow-Headers", "Content-Type");
+
+//     if (req.method === "OPTIONS") return res.status(204).send("");
+//     if (req.method !== "POST")
+//         return res.status(405).send("Only POST requests are allowed");
+
+//     const { name, subject, text, recipient } = req.body;
+
+//     if (!recipient) {
+//         return res
+//             .status(400)
+//             .send({ success: false, error: "Recipient email is required" });
+//     }
+
+//     const msg = {
+//         to: recipient,
+//         from: "yushuwang54@gmail.com",
+//         subject: `New Enquiry from ${name}`,
+//         text: `
+//       Subject: ${subject}
+//       text: ${text}
+//     `,
+//     };
+
+//     try {
+//         await sgMail.send(msg);
+//         return res
+//             .status(200)
+//             .send({ success: true, message: "Email sent successfully" });
+//     } catch (error) {
+//         console.error("SendGrid error:", error);
+//         return res.status(500).send({ success: false, error: error.message });
+//     }
+// });
+
 
 // exports.countrecipes = onRequest((req, res) => {
 //     cors(req, res, async () => {
@@ -51,70 +146,54 @@ const cors = require("cors")({ origin: true });
 // });
 
 // Create a new appointment (with conflict check)
-exports.createAppointment = onRequest((req, res) => {
-    cors(req, res, async () => {
-        try {
-            const { userId, eventId, date, startTime, endTime } = req.body;
+// exports.createAppointment = onRequest((req, res) => {
+//     cors(req, res, async () => {
+//         try {
+//             const { userId, eventId, date, startTime, endTime } = req.body;
 
-            if (!userId || !date || !startTime || !endTime) {
-                return res.status(400).json({ error: "Missing required fields" });
-            }
+//             if (!userId || !date || !startTime || !endTime) {
+//                 return res.status(400).json({ error: "Missing required fields" });
+//             }
 
-            const appointmentsRef = admin.firestore().collection("users/${userId}/appointments");
+//             const appointmentsRef = admin.firestore().collection("users/${userId}/appointments");
 
-            // Check for conflict: same date and overlapping times
-            const snapshot = await appointmentsRef
-                .where("date", "==", date)
-                .get();
+//             // Check for conflict: same date and overlapping times
+//             const snapshot = await appointmentsRef
+//                 .where("date", "==", date)
+//                 .get();
 
-            const conflict = snapshot.docs.some(doc => {
-                const appt = doc.data();
-                // simple time overlap check
-                return (
-                    (startTime < appt.endTime && endTime > appt.startTime)
-                );
-            });
+//             const conflict = snapshot.docs.some(doc => {
+//                 const appt = doc.data();
+//                 // simple time overlap check
+//                 return (
+//                     (startTime < appt.endTime && endTime > appt.startTime)
+//                 );
+//             });
 
-            if (conflict) {
-                return res.status(409).json({ error: "Time slot already booked" });
-            }
+//             if (conflict) {
+//                 return res.status(409).json({ error: "Time slot already booked" });
+//             }
 
-            // No conflict → create appointment
-            const newAppt = {
-                userId,
-                eventId: eventId || null,
-                date,
-                startTime,
-                endTime,
-                status: "confirmed",
-                createdAt: admin.firestore.FieldValue.serverTimestamp(),
-            };
+//             // No conflict → create appointment
+//             const newAppt = {
+//                 userId,
+//                 eventId: eventId || null,
+//                 date,
+//                 startTime,
+//                 endTime,
+//                 status: "confirmed",
+//                 createdAt: admin.firestore.FieldValue.serverTimestamp(),
+//             };
 
-            const docRef = await appointmentsRef.add(newAppt);
-            res.status(201).json({ id: docRef.id, ...newAppt });
-        } catch (error) {
-            console.error("Error creating appointment:", error.message);
-            res.status(500).json({ error: "Error creating appointment" });
-        }
-    });
-});
+//             const docRef = await appointmentsRef.add(newAppt);
+//             res.status(201).json({ id: docRef.id, ...newAppt });
+//         } catch (error) {
+//             console.error("Error creating appointment:", error.message);
+//             res.status(500).json({ error: "Error creating appointment" });
+//         }
+//     });
+// });
 
-// For cost control, you can set the maximum number of containers that can be
-// running at the same time. This helps mitigate the impact of unexpected
-// traffic spikes by instead downgrading performance. This limit is a
-// per-function limit. You can override the limit for each function using the
-// `maxInstances` option in the function's options, e.g.
-// `onRequest({ maxInstances: 5 }, (req, res) => { ... })`.
-// NOTE: setGlobalOptions does not apply to functions using the v1 API. V1
-// functions should each use functions.runWith({ maxInstances: 10 }) instead.
-// In the v1 API, each function can only serve one request per container, so
-// this will be the maximum concurrent request count.
+
 setGlobalOptions({ maxInstances: 10 });
 
-// Create and deploy your first functions
-// https://firebase.google.com/docs/functions/get-started
-
-// exports.helloWorld = onRequest((request, response) => {
-//   logger.info("Hello logs!", {structuredData: true});
-//   response.send("Hello from Firebase!");
-// });

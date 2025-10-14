@@ -8,14 +8,16 @@ import AddRecipeView from "@/views/AddRecipeView.vue"
 import { auth, db } from "@/firebase/init"
 import { getDoc, doc } from "firebase/firestore"
 import RecipeList from "@/components/RecipeList.vue"
-import GetRecipeCountView from "@/views/GetRecipeCountView.vue"
 import MapView from "@/views/MapView.vue"
 import EventBookingView from "@/views/EventBookingView.vue"
 import adminRoutes from "./adminRoutes.js"
-import EventDetailView from "@/views/EventDetailView.vue"
+import EventDetailView from "@/views/showdetails/EventDetailView.vue"
 import UserAppointmentsView from "@/views/User/UserAppointmentsView.vue"
 import BookEventView from "@/views/BookEventView.vue"
 import SearchView from "@/views/SearchView.vue"
+import ProfileView from "@/views/ProfileView.vue"
+import EmailForm from "@/views/EmailForm.vue"
+import RecipeDetailView from "@/views/showdetails/RecipeDetailView.vue"
 
 const routes = [
   {
@@ -51,11 +53,6 @@ const routes = [
     component: RecipeList
   },
   {
-    path: "/getrecipecount",
-    name: "GetRecipeCount",
-    component: GetRecipeCountView
-  },
-  {
     path: "/mapview",
     name: "MapView",
     component: MapView
@@ -86,6 +83,21 @@ const routes = [
     path: "/search",
     name: "Search",
     component: SearchView
+  },
+  {
+    path: "/profile",
+    name: "Profile",
+    component: ProfileView
+  },
+  {
+    path: "/emailform",
+    name: "EmailForm",
+    component: EmailForm
+  },
+  {
+    path: "/recipelist/:id",
+    name: "RecipeDetail",
+    component: RecipeDetailView
   }
 ]
 

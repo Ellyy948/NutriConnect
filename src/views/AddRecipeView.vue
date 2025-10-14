@@ -1,62 +1,63 @@
 <template>
-    <div class="container mt-5">
-        <form @submit.prevent="addRecipe">
+    <div class="container py-5" style="max-width: 700px;">
+        <h2 class="fw-bold mb-4 text-center">+ Create a Recipe</h2>
+
+        <form @submit.prevent="addRecipe" class="card p-4 shadow-sm">
             <div class="mb-3">
-                <label for="recipeTopic" class="form-label">Recipe Topic</label>
-                <input type="text" id="recipeTopic" class="form-control" v-model="recipeTopic"
-                    placeholder="Dairy-Free berry delight smoothie" required />
+                <label class="form-label fw-bold">Recipe Title</label>
+                <input v-model="topic" type="text" class="form-control" required />
             </div>
+
             <div class="mb-3">
-                <label for="shortDescription" class="form-label">Short Description</label>
-                <textarea id="shortDescription" class="form-control" rows="3" v-model="shortDescription"
-                    placeholder="A quick and easy dairy-free smoothie packed with berries and nutrients."></textarea>
+                <label class="form-label fw-bold">Short Description</label>
+                <textarea v-model="shortDescription" class="form-control" rows="2"></textarea>
             </div>
+
             <div class="mb-3">
-                <label for="ingredients" class="form-label">Ingredients</label>
-                <textarea id="ingredients" class="form-control" rows="3" v-model="ingredients"
-                    placeholder="1 cup mixed berries, 1 banana, 1 cup almond milk, 1 tbsp honey"></textarea>
+                <label class="form-label fw-bold">Ingredients</label>
+                <textarea v-model="ingredients" class="form-control" rows="3"></textarea>
             </div>
-            <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-primary">
-                    Add Recipe
-                </button>
-            </div>
+
+            <button type="submit" class="btn btn-success w-100 fw-bold" :disabled="loading">
+                {{ loading ? "Saving..." : "Create Recipe" }}
+            </button>
         </form>
     </div>
 </template>
 
-<script>
-import { ref } from 'vue'
-import { db } from '../firebase/init.js'
-import { collection, addDoc, serverTimestamp } from "firebase/firestore"
-import RecipeList from '../components/RecipeList.vue'
-import { sanitizeInput } from '../utils/sanitizer.js'
+<script setup>
+import { ref } from "vue";
+import { db } from "@/firebase/init.js";
+import { addDoc, collection } from "firebase/firestore";
+import { useRouter } from "vue-router";
 
-export default {
-    setup() {
-        const recipeTopic = ref('')
-        const shortDescription = ref('')
-        const ingredients = ref('')
+const router = useRouter();
 
-        const addRecipe = async () => {
-            try {
-                const docRef = await addDoc(collection(db, 'Recipes'), {
-                    topic: sanitizeInput(recipeTopic.value),
-                    shortDescription: sanitizeInput(shortDescription.value),
-                    ingredients: sanitizeInput(ingredients.value),
-                    createdAt: serverTimestamp()
-                });
-                console.log('Document written with ID: ', docRef.id);
-                recipeTopic.value = '';
-                shortDescription.value = '';
-                ingredients.value = '';
+const topic = ref("");
+const shortDescription = ref("");
+const ingredients = ref("");
+const loading = ref(false);
 
-            } catch (e) {
-                console.error('Error adding document: ', e);
-            }
-        };
-        return { recipeTopic, shortDescription, ingredients, addRecipe }
-    },
-    components: { RecipeList }
-}
+const addRecipe = async () => {
+    try {
+        loading.value = true;
+        let imageUrl = "";
+
+        // Add recipe to Firestore
+        await addDoc(collection(db, "Recipes"), {
+            topic: topic.value,
+            shortDescription: shortDescription.value,
+            ingredients: ingredients.value,
+            imageUrl: imageUrl,
+            createdAt: new Date(),
+        });
+
+        alert("Recipe created successfully!");
+        router.push("/recipelist");
+    } catch (error) {
+        console.error("Error adding recipe:", error);
+    } finally {
+        loading.value = false;
+    }
+};
 </script>
