@@ -1,12 +1,3 @@
-/**
- * Import function triggers from their respective submodules:
- *
- * const {onCall} = require("firebase-functions/v2/https");
- * const {onDocumentWritten} = require("firebase-functions/v2/firestore");
- *
- * See a full list of supported triggers at https://firebase.google.com/docs/functions
- */
-
 const { setGlobalOptions } = require("firebase-functions");
 const { onRequest } = require("firebase-functions/v2/https");
 const logger = require("firebase-functions/logger");
@@ -24,15 +15,6 @@ try {
     logger.error("SendGrid init error:", e);
 }
 exports.sendContact = onRequest({ cors: true, secrets: ['SENDGRID_API_KEY'] }, async (req, res) => {
-    // Handle CORS manually to support preflight requests
-    // res.set("Access-Control-Allow-Origin", "*");
-    // res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    // res.set("Access-Control-Allow-Headers", "Content-Type");
-
-    // Handle preflight OPTIONS request
-    // if (req.method === "OPTIONS") {
-    //     return res.status(204).send(""); // No content
-    // }
     return cors(req, res, async () => {
         try {
             const { to, subject, text, html, attachment } = req.body;
@@ -70,62 +52,21 @@ exports.sendContact = onRequest({ cors: true, secrets: ['SENDGRID_API_KEY'] }, a
         }
     });
 });
-// sgMail.setApiKey(functions.config().sendgrid.key);
 
+exports.countrecipes = onRequest((req, res) => {
+    cors(req, res, async () => {
+        try {
+            const recipesCollection = admin.firestore().collection("Recipes");
+            const snapshot = await recipesCollection.get();
+            const count = snapshot.size;
 
-// exports.sendContact = functions.https.onRequest(async (req, res) => {
-//     res.set("Access-Control-Allow-Origin", "*");
-//     res.set("Access-Control-Allow-Methods", "POST");
-//     res.set("Access-Control-Allow-Headers", "Content-Type");
-
-//     if (req.method === "OPTIONS") return res.status(204).send("");
-//     if (req.method !== "POST")
-//         return res.status(405).send("Only POST requests are allowed");
-
-//     const { name, subject, text, recipient } = req.body;
-
-//     if (!recipient) {
-//         return res
-//             .status(400)
-//             .send({ success: false, error: "Recipient email is required" });
-//     }
-
-//     const msg = {
-//         to: recipient,
-//         from: "yushuwang54@gmail.com",
-//         subject: `New Enquiry from ${name}`,
-//         text: `
-//       Subject: ${subject}
-//       text: ${text}
-//     `,
-//     };
-
-//     try {
-//         await sgMail.send(msg);
-//         return res
-//             .status(200)
-//             .send({ success: true, message: "Email sent successfully" });
-//     } catch (error) {
-//         console.error("SendGrid error:", error);
-//         return res.status(500).send({ success: false, error: error.message });
-//     }
-// });
-
-
-// exports.countrecipes = onRequest((req, res) => {
-//     cors(req, res, async () => {
-//         try {
-//             const recipesCollection = admin.firestore().collection("Recipes");
-//             const snapshot = await recipesCollection.get();
-//             const count = snapshot.size;
-
-//             res.status(200).send({ count });
-//         } catch (error) {
-//             console.error("Error counting recipes:", error.message);
-//             res.status(500).send("Error counting recipes");
-//         }
-//     });
-// });
+            res.status(200).send({ count });
+        } catch (error) {
+            console.error("Error counting recipes:", error.message);
+            res.status(500).send("Error counting recipes");
+        }
+    });
+});
 
 // Get all appointments (for FullCalendar)
 // exports.getAppointments = onRequest((req, res) => {

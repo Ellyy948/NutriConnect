@@ -21,7 +21,7 @@
                             <strong>Location:</strong>
                             {{ event.streetAddress }}, {{ event.country }}
                         </p>
-                        <!-- <div :id="'mapbox-' + event.id" class="mb-2" style="height: 200px"></div> -->
+                        <div :id="'mapbox-' + event.id" class="mb-2" style="height: 200px"></div>
                         <div class="d-flex flex-column gap-2">
                             <button class="btn btn-primary w-100" @click="goToBookEvent(event)">
                                 Book Event
@@ -29,9 +29,9 @@
                             <!-- <button class="btn btn-primary w-100" @click="bookEvent(event)">
                                 Book Event
                             </button> -->
-                            <!-- <button class="btn btn-outline-secondary w-100" @click="viewEventDetail(event)">
+                            <button class="btn btn-outline-secondary w-100" @click="viewEventDetail(event)">
                                 Show More
-                            </button> -->
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -168,9 +168,9 @@ const goToBookEvent = (event) => {
 // }
 
 // Navigate to details page
-// const viewEventDetail = event => {
-//     router.push({ name: 'event-detail', params: { id: event.id } })
-// }
+const viewEventDetail = event => {
+    router.push({ name: 'event-detail', params: { id: event.id } })
+}
 </script>
 
 <style scoped>

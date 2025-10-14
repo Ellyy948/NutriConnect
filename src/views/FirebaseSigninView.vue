@@ -14,7 +14,7 @@ const login = () => {
     .then(() => {
       console.log('Firebase Login Successful!')
       alert('Login successful!')
-      router.push('/addrecipe')
+      router.push('/')
     })
     .catch((error) => {
       console.error(error.code)
@@ -32,8 +32,7 @@ const login = () => {
             <div class="row g-0">
               <!-- Left Image -->
               <div class="col-md-6 col-lg-5 d-none d-md-block signin-image">
-                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/img1.webp"
-                  alt="login form" class="img-fluid" />
+                <img src="@/components/images/login1.jpg" alt="login form" class="img-fluid" />
               </div>
 
               <!-- Right Form -->
@@ -66,13 +65,13 @@ const login = () => {
                       <button type="submit" class="btn btn-dark btn-lg btn-block">Login</button>
                     </div>
 
-                    <a class="small text-muted" href="#!">Forgot password?</a>
+                    <!-- <a class="small text-muted" href="#!">Forgot password?</a> -->
                     <p class="mb-5 pb-lg-2 signin-register">
-                      Don't have an account?
-                      <router-link to="/fireregister">Register here</router-link>
+
+                      <router-link to="/fireregister">Don't have an account? Register here</router-link>
                     </p>
-                    <a href="#!" class="small text-muted">Terms of use.</a>
-                    <a href="#!" class="small text-muted">Privacy policy</a>
+                    <!-- <a href="#!" class="small text-muted">Terms of use.</a> -->
+                    <!-- <a href="#!" class="small text-muted">Privacy policy</a> -->
                   </form>
 
                 </div>
@@ -88,7 +87,7 @@ const login = () => {
 <style scoped>
 /* Background */
 .signin-bg {
-  background-color: #9A616D;
+  background-color: #ddc264;
   height: 100vh;
 }
 
@@ -99,7 +98,7 @@ const login = () => {
 
 /* Image */
 .signin-image img {
-  border-radius: 1rem 0 0 1rem;
+  height: 100%;
 }
 
 /* Logo Icon */
