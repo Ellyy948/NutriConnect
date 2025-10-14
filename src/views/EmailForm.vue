@@ -54,7 +54,7 @@ const handleFileUpload = (event) => {
 const sendEmail = async () => {
     try {
         status.value = 'Sending...'
-        const res = await fetch("https://us-central1-yushu-nutriconnect-c4209.cloudfunctions.net/sendEmail", {
+        const res = await fetch("https://sendcontact-kb3n6umppq-uc.a.run.app", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(email.value)

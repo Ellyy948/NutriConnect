@@ -23,52 +23,52 @@ try {
 } catch (e) {
     logger.error("SendGrid init error:", e);
 }
-exports.sendEmail = onRequest(async (req, res) => {
+exports.sendContact = onRequest({ cors: true, secrets: ['SENDGRID_API_KEY'] }, async (req, res) => {
     // Handle CORS manually to support preflight requests
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type");
+    // res.set("Access-Control-Allow-Origin", "*");
+    // res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    // res.set("Access-Control-Allow-Headers", "Content-Type");
 
     // Handle preflight OPTIONS request
-    if (req.method === "OPTIONS") {
-        return res.status(204).send(""); // No content
-    }
-    // cors(req, res, async () => {
-    try {
-        const { to, subject, text, html, attachment } = req.body;
+    // if (req.method === "OPTIONS") {
+    //     return res.status(204).send(""); // No content
+    // }
+    return cors(req, res, async () => {
+        try {
+            const { to, subject, text, html, attachment } = req.body;
 
-        if (!to || !subject || !text) {
-            return res.status(400).send("Missing required fields");
+            if (!to || !subject || !text) {
+                return res.status(400).send("Missing required fields");
+            }
+
+            const msg = {
+                to,
+                from: "yushuwang54@gmail.com",
+                subject,
+                text,
+                html: html || `<p>${text}</p>`,
+            };
+
+            // If an attachment is provided (Base64)
+            if (attachment) {
+                msg.attachments = [
+                    {
+                        content: attachment.content,
+                        filename: attachment.filename,
+                        type: attachment.type,
+                        disposition: "attachment",
+                    },
+                ];
+            }
+
+            await sgMail.send(msg);
+            logger.info("Email sent successfully to:", to);
+            res.status(200).send({ message: "Email sent successfully!" });
+        } catch (error) {
+            logger.error("Error sending email:", error);
+            res.status(500).send({ error: "Failed to send email" });
         }
-
-        const msg = {
-            to,
-            from: "yushuwang54@gmail.com",
-            subject,
-            text,
-            html: html || `<p>${text}</p>`,
-        };
-
-        // If an attachment is provided (Base64)
-        if (attachment) {
-            msg.attachments = [
-                {
-                    content: attachment.content,
-                    filename: attachment.filename,
-                    type: attachment.type,
-                    disposition: "attachment",
-                },
-            ];
-        }
-
-        await sgMail.send(msg);
-        logger.info("Email sent successfully to:", to);
-        res.status(200).send({ message: "Email sent successfully!" });
-    } catch (error) {
-        logger.error("Error sending email:", error);
-        res.status(500).send({ error: "Failed to send email" });
-    }
-
+    });
 });
 // sgMail.setApiKey(functions.config().sendgrid.key);
 
