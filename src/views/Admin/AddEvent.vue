@@ -83,9 +83,8 @@ const event = ref({
 
 const isEditing = ref(false);
 
-// If editing or returning from Map
+// Load location data
 onMounted(async () => {
-    // Load location data if exists
     const locationData = sessionStorage.getItem("selectedLocation");
     if (locationData) {
         const data = JSON.parse(locationData);
@@ -120,15 +119,15 @@ const saveEvent = async () => {
             const eventId = route.query.id;
             const docRef = doc(db, "Events", eventId);
             await updateDoc(docRef, event.value);
-            alert("✅ Event updated successfully!");
+            alert("Event updated successfully!");
         } else {
             await addDoc(collection(db, "Events"), event.value);
-            alert("🎉 Event added successfully!");
+            alert("Event added successfully!");
         }
         router.push("/admin/events");
     } catch (error) {
         console.error("Error saving event:", error);
-        alert("❌ Failed to save event.");
+        alert("Failed to save event.");
     }
 };
 

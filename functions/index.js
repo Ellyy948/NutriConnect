@@ -15,6 +15,8 @@ try {
 } catch (e) {
     logger.error("SendGrid init error:", e);
 }
+
+// function1: send contact email via SendGrid (for contact form)
 exports.sendContact = onRequest({ cors: true, secrets: ['SENDGRID_API_KEY'] }, async (req, res) => {
     return cors(req, res, async () => {
         try {
@@ -53,6 +55,7 @@ exports.sendContact = onRequest({ cors: true, secrets: ['SENDGRID_API_KEY'] }, a
     });
 });
 
+// function2: count total recipes (for admin dashboard)
 exports.countrecipes = onRequest((req, res) => {
     cors(req, res, async () => {
         try {
@@ -68,16 +71,14 @@ exports.countrecipes = onRequest((req, res) => {
     });
 });
 
-// Use lowercase words, no punctuation.
 const BAD_WORDS = [
     'stupid', 'idiot', 'hate', 'ugly', 'dumb', 'fool', 'annoying', 'trash'
 ];
-
 function extractWords(text) {
-    // returns array of words, letters & apostrophes allowed
     return (text || '').toLowerCase().match(/\b[\w']+\b/g) || [];
 }
 
+// function3: moderate recipe reviews, flag inappropriate content
 exports.moderateRecipeRating = onDocumentCreated("Recipes/{recipeId}/ratings/{ratingId}", async (event) => {
     const snap = event.data;
     if (!snap) return;

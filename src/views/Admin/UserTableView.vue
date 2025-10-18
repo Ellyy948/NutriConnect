@@ -2,7 +2,6 @@
     <div class="container mt-1">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-2xl font-bold">User Management</h2>
-            <!-- <Button label="Clear All Users" icon="pi pi-trash" class="p-button-danger" @click="clearUsers" /> -->
         </div>
         <div>
             <!-- Global Search -->
@@ -105,7 +104,7 @@ import { db } from '../../firebase/init.js'
 import Button from 'primevue/button'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-// import users_mock_data from '@/assets/mock_data/users_mock_data.json'
+import users_mock_data from '@/assets/mock_data/users_mock_data.json'
 import InputText from 'primevue/inputtext';
 import Dialog from 'primevue/dialog';
 
@@ -122,14 +121,14 @@ const filters = ref({
     postcode: { value: null, matchMode: 'contains' }
 });
 
-// Fetch Firestore users and combine with mock users
+// Fetch Firestore users  (combine with mock users)
 const fetchUsers = async () => {
     try {
         const usersSnap = await getDocs(collection(db, 'users'));
-        users.value = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-        // const usersFirestore = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        // users.value = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+        const usersFirestore = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
-        // users.value = [...users_mock_data, ...usersFirestore]; // Combine mock + Firestore
+        users.value = [...users_mock_data, ...usersFirestore];
     } catch (err) {
         console.error('Error fetching users:', err);
     }
@@ -137,7 +136,7 @@ const fetchUsers = async () => {
 
 onMounted(fetchUsers);
 
-// Delete user from Firestore
+// Delete user from Firestore (mock users cannot be deleted or edited)
 const deleteUser = async (user) => {
     if (!user.id) {
         alert("Cannot delete mock user");
@@ -168,7 +167,7 @@ const editUser = (user) => {
     editedFirstName.value = user.firstName;
     editedLastName.value = user.lastName;
     editedEmail.value = user.email;
-    displayEditDialog.value = true; // open dialog
+    displayEditDialog.value = true;
 };
 
 const saveUserEdits = async () => {
@@ -187,16 +186,11 @@ const saveUserEdits = async () => {
         editingUser.value.lastName = editedLastName.value;
         editingUser.value.email = editedEmail.value;
 
-        displayEditDialog.value = false; // close dialog
+        displayEditDialog.value = false;
         editingUser.value = null;
     } catch (err) {
         console.error('Error updating user:', err);
     }
 };
 
-// const clearUsers = () => {
-//     localStorage.removeItem("userInformation")
-//     users.value = []
-//     alert('All users have been cleared!')
-// }
 </script>

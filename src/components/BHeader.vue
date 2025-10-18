@@ -33,9 +33,9 @@
           <li class="nav-item">
             <router-link to="/emailform" class="nav-link" active-class="active">Contact Us</router-link>
           </li>
-          <!-- <li class="nav-item">
+          <li class="nav-item">
             <router-link to="/mapview" class="nav-link" active-class="active">Map View</router-link>
-          </li> -->
+          </li>
           <li class="nav-item" v-if="isLoggedIn && userRole === 'admin'">
             <router-link to="/admin" class="nav-link" active-class="active">Dashboard</router-link>
           </li>
