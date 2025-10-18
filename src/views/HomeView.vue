@@ -8,38 +8,53 @@
         <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
         <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
       </div>
+
       <div class="carousel-inner">
+        <!-- Slide 1: Welcome -->
         <div class="carousel-item active">
-          <img src="@/components/images/food_multi.jpg" class="d-block w-100" alt="Carousel Image 1" />
+          <img src="@/components/images/food_multi.jpg" class="d-block w-100" alt="Welcome Image" />
           <div class="container">
             <div class="carousel-caption text-start">
-              <h1>Welcome to Our App</h1>
-              <p>Discover features and content below.</p>
-              <p><a class="btn btn-lg btn-primary" href="#">Sign up today</a></p>
+              <h1>Welcome to NutriConnect</h1>
+              <p>Join our community to explore healthy recipes, upcoming events, and personalized nutrition insights.
+              </p>
+              <p>
+                <RouterLink class="btn btn-lg btn-primary" to="/fireregister">Sign up today</RouterLink>
+              </p>
             </div>
           </div>
         </div>
+
+        <!-- Slide 2: Events -->
         <div class="carousel-item">
-          <img src="@/components/images/family1.jpg" class="d-block w-100" alt="Carousel Image 2" />
+          <img src="@/components/images/family1.jpg" class="d-block w-100" alt="Event Image" />
           <div class="container">
             <div class="carousel-caption">
-              <h1>Another example headline.</h1>
-              <p>Explore our community and connect.</p>
-              <p><a class="btn btn-lg btn-primary" href="#">Learn more</a></p>
+              <h1>Discover Inspiring Events</h1>
+              <p>Find exciting workshops, seminars, and community gatherings focused on wellness and healthy living.</p>
+              <p>
+                <RouterLink class="btn btn-lg btn-primary" to="/events">Learn more</RouterLink>
+              </p>
             </div>
           </div>
         </div>
+
+        <!-- Slide 3: Recipes -->
         <div class="carousel-item">
-          <img src="@/components/images/book1.jpg" class="d-block w-100" alt="Carousel Image 3" />
+          <img src="@/components/images/book1.jpg" class="d-block w-100" alt="Recipe Image" />
           <div class="container">
             <div class="carousel-caption text-end">
-              <h1>One more for good measure.</h1>
-              <p>Experience innovation and simplicity.</p>
-              <p><a class="btn btn-lg btn-primary" href="#">Browse gallery</a></p>
+              <h1>Explore Delicious Recipes</h1>
+              <p>Browse and share your favorite healthy recipes created by our community.</p>
+              <p>
+                <RouterLink class="btn btn-lg btn-primary" to="/recipelist">Browse Recipes</RouterLink>
+              </p>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Carousel controls -->
       <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Previous</span>
@@ -53,50 +68,76 @@
     <!-- ====== Marketing / Featurettes ====== -->
     <div class="container marketing mt-5">
       <div class="row text-center">
-        <!-- Loop through the array of image paths -->
-        <div class="col-lg-4" v-for="(img, index) in featureImages" :key="index">
-          <img :src="img" alt="Feature image" class="rounded-circle mb-3" width="140" height="140" />
-          <h2>Heading {{ index + 1 }}</h2>
+        <!-- Feature 1: Events -->
+        <div class="col-lg-4">
+          <img :src="feature1" alt="Events" class="rounded-circle mb-3" width="140" height="140" />
+          <h2>Explore Exciting Events</h2>
+          <p>Join a variety of upcoming health-related events and community workshops happening near you.</p>
           <p>
-            Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod.
-            Nullam id dolor id nibh ultricies vehicula ut id elit.
+            <RouterLink class="btn btn-secondary" to="/events">View details &raquo;</RouterLink>
           </p>
-          <p><a class="btn btn-secondary" href="#" role="button">View details &raquo;</a></p>
+        </div>
+
+        <!-- Feature 2: Recipes -->
+        <div class="col-lg-4">
+          <img :src="feature2" alt="Recipes" class="rounded-circle mb-3" width="140" height="140" />
+          <h2>Healthy Recipes</h2>
+          <p>Discover nutritious recipes or share your own to inspire others in the NutriConnect community.</p>
+          <p>
+            <RouterLink class="btn btn-secondary" to="/recipelist">View details &raquo;</RouterLink>
+          </p>
+        </div>
+
+        <!-- Feature 3: Event Booking -->
+        <div class="col-lg-4">
+          <img :src="feature3" alt="Event Booking" class="rounded-circle mb-3" width="140" height="140" />
+          <h2>Book Your Spot</h2>
+          <p>Reserve your seat easily for upcoming health and nutrition events with just one click.</p>
+          <p>
+            <RouterLink class="btn btn-secondary" to="/events">View details &raquo;</RouterLink>
+          </p>
         </div>
       </div>
 
       <hr class="featurette-divider" />
 
+      <!-- Recipe Featurette -->
       <div class="row featurette">
         <div class="col-md-7">
           <h2 class="featurette-heading">
-            First featurette heading. <span class="text-muted">It'll blow your mind.</span>
+            Share and Explore Recipes
+            <span class="text-muted">Be part of the community.</span>
           </h2>
           <p class="lead">
-            Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.
+            Browse a wide range of community-shared recipes or upload your own creations.
+            Whether you're learning to cook or sharing your expertise, NutriConnect helps you
+            exchange healthy ideas effortlessly.
           </p>
         </div>
         <div class="col-md-5">
           <img src="@/components/images/recipe1.jpg"
-            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Feature 1" />
+            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Recipe Feature" />
         </div>
       </div>
 
       <hr class="featurette-divider" />
 
+      <!-- Health Info Featurette -->
       <div class="row featurette">
         <div class="col-md-7 order-md-2">
           <h2 class="featurette-heading">
-            Oh yeah, it's that good. <span class="text-muted">See for yourself.</span>
+            Learn About Healthy Living
+            <span class="text-muted">Stay informed and inspired.</span>
           </h2>
           <p class="lead">
-            Vestibulum id ligula porta felis euismod semper. Praesent commodo cursus magna, vel scelerisque nisl
-            consectetur.
+            Access reliable health and nutrition information within our app.
+            Empower yourself with the knowledge to make better lifestyle choices.
           </p>
         </div>
         <div class="col-md-5 order-md-1">
           <img src="@/components/images/food_fresh.jpg"
-            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Feature 2" />
+            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto"
+            alt="Health Info Feature" />
         </div>
       </div>
 
@@ -104,7 +145,7 @@
 
       <footer class="container mt-5 mb-3">
         <p class="float-end"><a href="#">Back to top</a></p>
-        <p>&copy; 2025 My Company &middot;
+        <p>&copy; 2025 NutriConnect &middot;
           <a href="#">Privacy</a> &middot;
           <a href="#">Terms</a>
         </p>
@@ -114,11 +155,10 @@
 </template>
 
 <script setup>
-import feature1 from '@/components/images/event1.jpg';
-import feature2 from '@/components/images/event2.jpg';
-import feature3 from '@/components/images/event3.jpg';
-
-const featureImages = [feature1, feature2, feature3];
+import { RouterLink } from 'vue-router'
+import feature1 from '@/components/images/event1.jpg'
+import feature2 from '@/components/images/event2.jpg'
+import feature3 from '@/components/images/event3.jpg'
 </script>
 
 <style scoped>
