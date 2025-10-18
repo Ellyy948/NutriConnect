@@ -45,7 +45,7 @@ const handleFileUpload = (event) => {
         email.value.attachment = {
             filename: file.name,
             type: file.type,
-            content: reader.result.split(',')[1] // base64 data
+            content: reader.result.split(',')[1]
         }
     }
     reader.readAsDataURL(file)

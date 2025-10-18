@@ -43,7 +43,7 @@
 
                 <button @click="drawRoute" :disabled="!startCoords || !endCoords">Show Route</button>
                 <button @click="clearRoute">Clear Route</button>
-                <p>Click on the map to select Start (green) and End (red) points.</p>
+                <p>Click on the map to select Start and End points.</p>
             </div>
         </div>
     </div>
@@ -77,7 +77,6 @@ const endSuggestions = ref([])
 const startCoords = ref(null)
 const endCoords = ref(null)
 
-// Initialize map
 onMounted(() => {
     map = new mapboxgl.Map({
         container: mapContainer.value,
@@ -91,16 +90,15 @@ onMounted(() => {
 
         if (mode.value === 'search') {
             const popup = new mapboxgl.Popup({ offset: 25 }).setText(`Lat: ${coords[1].toFixed(5)}, Lng: ${coords[0].toFixed(5)}`)
-            // Add POI marker
             const marker = new mapboxgl.Marker({ color: 'blue' })
                 .setLngLat(coords)
                 .setPopup(popup)
                 .addTo(map)
-            popup.addTo(map) //open pop up
+            popup.addTo(map)
             poiMarkers.push(marker)
             map.flyTo({ center: coords, zoom: 15 })
         } else {
-            // Navigation mode: set start/end points sequentially
+            // Navigation
             if (!startCoords.value) {
                 startCoords.value = coords
                 startQuery.value = `Lat: ${coords[1].toFixed(5)}, Lng: ${coords[0].toFixed(5)}`
@@ -108,8 +106,8 @@ onMounted(() => {
                 startMarker = new mapboxgl.Marker({ color: 'green' }).setLngLat(coords).addTo(map)
                 const popup = new mapboxgl.Popup({ offset: 25 }).setText('Start Point')
                 startMarker.setPopup(popup)
-                popup.addTo(map) //open pop up
-                map.flyTo({ center: coords, zoom: 15 })
+                popup.addTo(map) /
+                    map.flyTo({ center: coords, zoom: 15 })
             } else if (!endCoords.value) {
                 endCoords.value = coords
                 endQuery.value = `Lat: ${coords[1].toFixed(5)}, Lng: ${coords[0].toFixed(5)}`
@@ -117,10 +115,9 @@ onMounted(() => {
                 endMarker = new mapboxgl.Marker({ color: 'red' }).setLngLat(coords).addTo(map)
                 const popup = new mapboxgl.Popup({ offset: 25 }).setText('End Point')
                 endMarker.setPopup(popup)
-                popup.addTo(map) //open pop up
+                popup.addTo(map)
                 map.flyTo({ center: coords, zoom: 15 })
             } else {
-                // Reset start if both set
                 startCoords.value = coords
                 endCoords.value = null
                 startQuery.value = `Lat: ${coords[1].toFixed(5)}, Lng: ${coords[0].toFixed(5)}`
@@ -141,7 +138,7 @@ onMounted(() => {
     })
 })
 
-// Search helper
+// Search 
 const searchPlaces = async (query) => {
     if (!query) return []
     try {
@@ -164,7 +161,7 @@ const searchPlaces = async (query) => {
     }
 }
 
-// Place Search Functions
+// Place Search
 const searchPOI = async () => {
     poiSuggestions.value = await searchPlaces(poiQuery.value)
 }
@@ -174,7 +171,7 @@ const selectPOI = (place) => {
 
     const marker = new mapboxgl.Marker({ color: 'blue' }).setLngLat(place.center).setPopup(popup).addTo(map)
     poiMarkers.push(marker)
-    popup.addTo(map) //open pop up
+    popup.addTo(map)
     map.flyTo({ center: place.center, zoom: 15 })
     poiQuery.value = ''
     poiSuggestions.value = []
@@ -257,20 +254,16 @@ const clearRoute = () => {
 
 // Toggle mode
 const toggleMode = () => {
-    // Remove markers
     if (startMarker) { startMarker.remove(); startMarker = null }
     if (endMarker) { endMarker.remove(); endMarker = null }
     poiMarkers.forEach(m => m.remove())
     poiMarkers = []
 
-    // Remove route
     if (map.getLayer(routeLayerId)) { map.removeLayer(routeLayerId); map.removeSource(routeLayerId) }
 
-    // Reset coordinates
     startCoords.value = null
     endCoords.value = null
 
-    // Switch mode
     mode.value = mode.value === 'search' ? 'navigation' : 'search'
 }
 </script>
