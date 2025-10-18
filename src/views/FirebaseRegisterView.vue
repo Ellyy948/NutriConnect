@@ -159,7 +159,7 @@ const handleRegister = async () => {
     )
     await register(userCredential.user.uid)
     clearForm()
-    router.push('/firelogin')
+    router.push('/')
   } catch (e) {
     errorMsg.value = e.message
     isSigningUp.value = false
@@ -172,7 +172,7 @@ const handleRegister = async () => {
     <div class="container py-5 h-100">
       <div class="row d-flex justify-content-center align-items-center h-100">
         <div class="col">
-          <div class="card card-registration my-4">
+          <div class="card card-registration">
             <div class="row g-0">
               <!-- Left Image -->
               <div class="col-xl-6 d-none d-xl-block register-image">
@@ -181,7 +181,7 @@ const handleRegister = async () => {
 
               <!-- Right Form -->
               <div class="col-xl-6">
-                <div class="card-body p-md-5 text-black">
+                <div class="card-body p-4 text-black">
                   <h3 class="mb-5 fw-bold text-uppercase">User Registration Form</h3>
 
                   <form @submit.prevent="handleRegister">
@@ -287,21 +287,22 @@ const handleRegister = async () => {
 <style scoped>
 .register-bg {
   background-color: #ddc264;
-  /* dark background */
   height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .card-registration {
   border-radius: 1rem;
   overflow: hidden;
+  max-height: 90vh;
 }
 
 .register-image img {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  border-top-left-radius: 0.5rem;
-  border-bottom-left-radius: 0.5rem;
 }
 
 /* Form labels */

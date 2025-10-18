@@ -1,6 +1,7 @@
 const { setGlobalOptions } = require("firebase-functions");
 const { onRequest } = require("firebase-functions/v2/https");
 const logger = require("firebase-functions/logger");
+const { onDocumentCreated } = require("firebase-functions/v2/firestore");
 
 const admin = require("firebase-admin");
 admin.initializeApp();
@@ -31,7 +32,6 @@ exports.sendContact = onRequest({ cors: true, secrets: ['SENDGRID_API_KEY'] }, a
                 html: html || `<p>${text}</p>`,
             };
 
-            // If an attachment is provided (Base64)
             if (attachment) {
                 msg.attachments = [
                     {
@@ -68,6 +68,46 @@ exports.countrecipes = onRequest((req, res) => {
     });
 });
 
+// Use lowercase words, no punctuation.
+const BAD_WORDS = [
+    'stupid', 'idiot', 'hate', 'ugly', 'dumb', 'fool', 'annoying', 'trash'
+];
+
+function extractWords(text) {
+    // returns array of words, letters & apostrophes allowed
+    return (text || '').toLowerCase().match(/\b[\w']+\b/g) || [];
+}
+
+exports.moderateRecipeRating = onDocumentCreated("Recipes/{recipeId}/ratings/{ratingId}", async (event) => {
+    const snap = event.data;
+    if (!snap) return;
+
+    try {
+        const data = snap.data() || {};
+        const reviewText = (data.review || "").toString();
+        const BAD_WORDS = ["stupid", "idiot", "hate", "ugly", "dumb", "fool", "annoying", "trash"];
+
+        const found = BAD_WORDS.filter((w) => reviewText.toLowerCase().includes(w));
+
+        if (found.length > 0) {
+            await snap.ref.update({
+                flagged: true,
+                flaggedWords: found,
+                moderatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            });
+            logger.warn(`Flagged review for recipe ${event.params.recipeId}: ${found.join(", ")}`);
+        } else {
+            await snap.ref.update({
+                flagged: false,
+                moderatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            });
+            logger.info(`Clean review for recipe ${event.params.recipeId}`);
+        }
+    } catch (err) {
+        logger.error("Moderation error:", err);
+    }
+});
+
 // Get all appointments (for FullCalendar)
 // exports.getAppointments = onRequest((req, res) => {
 //     cors(req, res, async () => {
@@ -85,56 +125,6 @@ exports.countrecipes = onRequest((req, res) => {
 //         }
 //     });
 // });
-
-// Create a new appointment (with conflict check)
-// exports.createAppointment = onRequest((req, res) => {
-//     cors(req, res, async () => {
-//         try {
-//             const { userId, eventId, date, startTime, endTime } = req.body;
-
-//             if (!userId || !date || !startTime || !endTime) {
-//                 return res.status(400).json({ error: "Missing required fields" });
-//             }
-
-//             const appointmentsRef = admin.firestore().collection("users/${userId}/appointments");
-
-//             // Check for conflict: same date and overlapping times
-//             const snapshot = await appointmentsRef
-//                 .where("date", "==", date)
-//                 .get();
-
-//             const conflict = snapshot.docs.some(doc => {
-//                 const appt = doc.data();
-//                 // simple time overlap check
-//                 return (
-//                     (startTime < appt.endTime && endTime > appt.startTime)
-//                 );
-//             });
-
-//             if (conflict) {
-//                 return res.status(409).json({ error: "Time slot already booked" });
-//             }
-
-//             // No conflict → create appointment
-//             const newAppt = {
-//                 userId,
-//                 eventId: eventId || null,
-//                 date,
-//                 startTime,
-//                 endTime,
-//                 status: "confirmed",
-//                 createdAt: admin.firestore.FieldValue.serverTimestamp(),
-//             };
-
-//             const docRef = await appointmentsRef.add(newAppt);
-//             res.status(201).json({ id: docRef.id, ...newAppt });
-//         } catch (error) {
-//             console.error("Error creating appointment:", error.message);
-//             res.status(500).json({ error: "Error creating appointment" });
-//         }
-//     });
-// });
-
 
 setGlobalOptions({ maxInstances: 10 });
 

@@ -83,10 +83,29 @@ const fetchAverageRating = async () => {
   const reviewsList = []
 
   ratingsSnapshot.forEach(doc => {
-    total += doc.data().score
+    //   total += doc.data().score
+    //   count++
+    //   if (doc.data().review) {
+    //     reviewsList.push({ userId: doc.data().userId, score: doc.data().score, review: doc.data().review })
+    //   }
+    // })
+    const data = doc.data()
+    if (data.flagged) {
+      reviewsList.push({
+        userId: data.userId,
+        score: data.score,
+        review: "⚠️ Flagged for review."
+      })
+      return
+    }
+    total += data.score
     count++
-    if (doc.data().review) {
-      reviewsList.push({ userId: doc.data().userId, score: doc.data().score, review: doc.data().review })
+    if (data.review) {
+      reviewsList.push({
+        userId: data.userId,
+        score: data.score,
+        review: data.review
+      })
     }
   })
   averageRating.value = count ? (total / count).toFixed(2) : null
