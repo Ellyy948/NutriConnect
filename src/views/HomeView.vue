@@ -12,7 +12,9 @@
       <div class="carousel-inner">
         <!-- Slide 1: Welcome -->
         <div class="carousel-item active">
-          <img src="@/components/images/food_multi.jpg" class="d-block w-100" alt="Welcome Image" />
+          <img src="@/components/images/food_multi.jpg" class="d-block w-100"
+            alt="Welcome Image - Colorful dishes representing a variety of healthy meals"
+            title="Welcome to NutriConnect!" />
           <div class="container">
             <div class="carousel-caption text-start">
               <h1>Welcome to NutriConnect</h1>
@@ -27,7 +29,9 @@
 
         <!-- Slide 2: Events -->
         <div class="carousel-item">
-          <img src="@/components/images/family1.jpg" class="d-block w-100" alt="Event Image" />
+          <img src="@/components/images/family1.jpg" class="d-block w-100"
+            alt="Event Image - Family attending a health and wellness community event"
+            title="Discover Inspiring Events" />
           <div class="container">
             <div class="carousel-caption">
               <h1>Discover Inspiring Events</h1>
@@ -41,7 +45,8 @@
 
         <!-- Slide 3: Recipes -->
         <div class="carousel-item">
-          <img src="@/components/images/book1.jpg" class="d-block w-100" alt="Recipe Image" />
+          <img src="@/components/images/book1.jpg" class="d-block w-100"
+            alt="Recipe Image - Recipe book open with fresh ingredients around it" title="Explore Delicious Recipes" />
           <div class="container">
             <div class="carousel-caption text-end">
               <h1>Explore Delicious Recipes</h1>
@@ -55,11 +60,13 @@
       </div>
 
       <!-- Carousel controls -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev"
+        aria-label="Previous slide">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Previous</span>
       </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next"
+        aria-label="Next slide">
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Next</span>
       </button>
@@ -70,7 +77,8 @@
       <div class="row text-center">
         <!-- Feature 1: Events -->
         <div class="col-lg-4">
-          <img :src="feature1" alt="Events" class="rounded-circle mb-3" width="140" height="140" />
+          <img :src="feature1" alt="Go to Events List" class="rounded-circle mb-3 feature-image"
+            title="Explore Exciting Events" />
           <h2>Explore Exciting Events</h2>
           <p>Join a variety of upcoming health-related events and community workshops happening near you.</p>
           <p>
@@ -80,7 +88,8 @@
 
         <!-- Feature 2: Recipes -->
         <div class="col-lg-4">
-          <img :src="feature2" alt="Recipes" class="rounded-circle mb-3" width="140" height="140" />
+          <img :src="feature2" alt="Go to Recipes List" class="rounded-circle mb-3 feature-image"
+            title="Healthy Recipes" />
           <h2>Healthy Recipes</h2>
           <p>Discover nutritious recipes or share your own to inspire others in the NutriConnect community.</p>
           <p>
@@ -90,7 +99,8 @@
 
         <!-- Feature 3: Event Booking -->
         <div class="col-lg-4">
-          <img :src="feature3" alt="Event Booking" class="rounded-circle mb-3" width="140" height="140" />
+          <img :src="feature3" alt="User booking a health event online" class="rounded-circle mb-3 feature-image"
+            title="Book Your Spot" />
           <h2>Book Your Spot</h2>
           <p>Reserve your seat easily for upcoming health and nutrition events with just one click.</p>
           <p>
@@ -116,7 +126,8 @@
         </div>
         <div class="col-md-5">
           <img src="@/components/images/recipe1.jpg"
-            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Recipe Feature" />
+            class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto" alt="Recipe Feature"
+            title="Sharing healthy recipes online" />
         </div>
       </div>
 
@@ -137,7 +148,7 @@
         <div class="col-md-5 order-md-1">
           <img src="@/components/images/food_fresh.jpg"
             class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto"
-            alt="Health Info Feature" />
+            alt="Health Info Feature" title="Health Info Feature" />
         </div>
       </div>
 
@@ -169,5 +180,10 @@ import feature3 from '@/components/images/event3.jpg'
 
 .featurette-divider {
   margin: 4rem 0;
+}
+
+.feature-image {
+  width: 140px;
+  height: 140px;
 }
 </style>

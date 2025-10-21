@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
 import { db, auth } from '../firebase/init.js'
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
@@ -149,6 +149,11 @@ const register = async (userUid) => {
 // handle form submission
 const handleRegister = async () => {
   errorMsg.value = ''
+
+  if (!isOnline.value) {
+    alert('You are offline — registration data is saved locally.')
+    return
+  }
   if (!submitForm()) return
   isSigningUp.value = true
   try {
@@ -158,6 +163,7 @@ const handleRegister = async () => {
       formData.value.password
     )
     await register(userCredential.user.uid)
+    localStorage.removeItem(pendingRegisterKey)
     clearForm()
     router.push('/')
   } catch (e) {
@@ -165,6 +171,40 @@ const handleRegister = async () => {
     isSigningUp.value = false
   }
 }
+
+// Add Online/Offline Detection
+const isOnline = ref(navigator.onLine)
+
+const updateStatus = () => {
+  isOnline.value = navigator.onLine
+}
+
+onMounted(() => {
+  window.addEventListener('online', updateStatus)
+  window.addEventListener('offline', updateStatus)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('online', updateStatus)
+  window.removeEventListener('offline', updateStatus)
+})
+
+const pendingRegisterKey = 'pendingRegister'
+
+// Load any saved data
+onMounted(() => {
+  const savedData = localStorage.getItem(pendingRegisterKey)
+  if (savedData) {
+    Object.assign(formData.value, JSON.parse(savedData))
+  }
+})
+
+// Watch form changes and save to localStorage
+watch(formData, (newVal) => {
+  localStorage.setItem(pendingRegisterKey, JSON.stringify(newVal))
+}, { deep: true })
+
+
 </script>
 
 <template>
@@ -183,6 +223,10 @@ const handleRegister = async () => {
               <div class="col-xl-6">
                 <div class="card-body p-4 text-black">
                   <h3 class="mb-5 fw-bold text-uppercase">User Registration Form</h3>
+
+                  <div v-if="!isOnline" class="alert alert-warning text-center mb-3" role="alert">
+                    ⚠️ You are offline. Registration data will be saved locally.
+                  </div>
 
                   <form @submit.prevent="handleRegister">
                     <!-- First/Last name -->
