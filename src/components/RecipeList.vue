@@ -21,21 +21,25 @@
             <div class="row">
                 <div v-for="recipe in filteredRecipes" :key="recipe.id" class="col-md-4 col-sm-6 mb-4">
                     <div class="card recipe-card h-100 shadow-sm" @click="goToRecipe(recipe.id)">
-                        <img v-if="recipe.imageUrl" :src="recipe.imageUrl" class="card-img-top" alt="Recipe Image"
-                            style="height: 200px; object-fit: cover;" />
+                        <img v-if="recipe.imageUrl" :src="recipe.imageUrl" :alt="`Image of ${recipe.topic}`"
+                            :title="`Image of ${recipe.topic}`" class="card-img-top recipe-image" />
+                        <img v-else src="https://via.placeholder.com/400x200?text=No+Image+Available"
+                            alt="Placeholder image: no recipe image available" class="card-img-top" />
+
                         <div class="card-body">
                             <h5 class="fw-bold">{{ recipe.topic }}</h5>
                             <p class="text-muted">{{ recipe.shortDescription }}</p>
 
                             <hr />
-                            <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
-
                             <div class="rating-summary mt-3">
                                 <span v-if="recipe.averageRating !== null">
                                     ⭐ {{ recipe.averageRating }} / 5
                                 </span>
                                 <span v-else class="text-muted">No ratings yet</span>
                             </div>
+                            <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+
+
                         </div>
                     </div>
                 </div>
@@ -66,7 +70,6 @@ const fetchRecipes = async () => {
         for (const docSnap of snapshot.docs) {
             const data = docSnap.data();
 
-            // fetch average rating (optional improvement)
             const ratingsRef = collection(db, "Recipes", docSnap.id, "ratings");
             const ratingsSnap = await getDocs(ratingsRef);
 
@@ -91,7 +94,6 @@ const fetchRecipes = async () => {
 };
 
 const handleSearch = () => {
-    // no action needed; computed handles filtering
 };
 
 const filteredRecipes = computed(() => {
@@ -138,5 +140,11 @@ onMounted(fetchRecipes);
 .recipe-card:hover {
     transform: scale(1.03);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-image {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
 }
 </style>

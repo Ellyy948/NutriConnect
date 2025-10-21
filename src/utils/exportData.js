@@ -1,11 +1,10 @@
-// src/utils/exportData.js
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 
 /**
  * Export array of objects to CSV
- * @param {Array} data - Array of user objects
- * @param {String} filename - Output file name
+ * @param {Array} data 
+ * @param {String} filename
  */
 export function exportToCSV(data, filename = "users.csv") {
     if (!data || data.length === 0) {
@@ -30,8 +29,8 @@ export function exportToCSV(data, filename = "users.csv") {
 
 /**
  * Export array of objects to PDF
- * @param {Array} data - Array of user objects
- * @param {String} filename - Output file name
+ * @param {Array} data
+ * @param {String} filename
  */
 export function exportToPDF(data, filename = "users.pdf") {
     if (!data || data.length === 0) {
