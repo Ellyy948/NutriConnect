@@ -31,11 +31,13 @@
             <router-link to="/events" class="nav-link" active-class="active">Events</router-link>
           </li>
           <li class="nav-item">
-            <router-link to="/emailform" class="nav-link" active-class="active">Contact Us</router-link>
+            <!-- pending: add events info list beside map, and annotate their locations on map. -->
+            <router-link to="/mapview" class="nav-link" active-class="active">Map</router-link>
           </li>
           <li class="nav-item">
-            <router-link to="/mapview" class="nav-link" active-class="active">Map View</router-link>
+            <router-link to="/emailform" class="nav-link" active-class="active">Contact Us</router-link>
           </li>
+
           <li class="nav-item" v-if="isLoggedIn && userRole === 'admin'">
             <router-link to="/admin" class="nav-link" active-class="active">Dashboard</router-link>
           </li>
