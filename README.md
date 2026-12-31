@@ -2,9 +2,9 @@
 
 A community wellness platform for discovering healthy recipes, finding local health and nutrition events, and connecting with people interested in healthy living.
 
-## Demo Video
+## 
 
-[Watch the NutriConnect demo](https://tinyurl.com/m/4psv2wx7)
+🚀 [Watch Demo Video Here](https://tinyurl.com/4psv2wx7) 🚀
 
 ## Overview
 
