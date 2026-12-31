@@ -2,6 +2,10 @@
 
 A community wellness platform for discovering healthy recipes, finding local health and nutrition events, and connecting with people interested in healthy living.
 
+## Demo Video
+
+[Watch the NutriConnect demo](https://tinyurl.com/m/4psv2wx7)
+
 ## Overview
 
 NutriConnect brings community recipes and wellness events together in one web app. Visitors can explore recipes and events, view event locations on a map. Registered users can share recipes, book events, and manage their bookings, while administrators manage users and events and review platform reports.
